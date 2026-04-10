@@ -167,7 +167,7 @@ Both mutants were significantly attenuated in virulence compared with wild type.
 
 ---
 
-## 2. Personal project plan
+## 2. Project plan - Yuxin Cheng
 ### 1. Aim of project
 
 The overall aim of this project is to reproduce the main analyses of the study on E. faecium survival and growth in human serum, and to further extend the study through additional analyses in order to better understand the genetic basis and biological mechanisms underlying bloodstream adaptation and pathogenicity.
@@ -231,11 +231,17 @@ The following plan is designed based on the specified questions. And question 1-
 | 11 | Read counting and differential expression analysis | HTSeq + DESeq2 | ~4 h |
 | 12 | Identification of candidate genes important for growth in human serum based on Tn-seq count analysis | DESeq2 | ~30 min–2 h |
 
+#### Flowchart for project
+![project_image](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/flowchart.jpg)
+
+
 ---
 
 ### 5. Time frame and checkpoints 
 
-| Time point | Project milestone | Required analysis |
+
+
+| Time point | Project milestone | Required analysis before checkpoint |
 |---|---|---|
 | 10/4 | Complete project plan | — |
 | 21/4 | Complete Genome assembly | FastQC, Trimmomatic, Canu, SPAdes |
@@ -249,8 +255,21 @@ The following plan is designed based on the specified questions. And question 1-
 | 26/5 | Project presentation | — |
 
 
+
+
 ---
 
 ### 6. Project directory and file arrangement
+![project_image](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image.png)
 
-need to put the screenshot of tree directory in uppmax and make comment based on it
+The folder `0_project_plan_and_literature` contains the planning documents, research questions, literature files, and background materials that define the scope of the project.
+
+The folder `1_data` is intended for data organization and indexing rather than for storing the full raw datasets. 
+
+The folder `2_code` is intended for scripts organization and all codes for the whole ananlyses workflow will be stored in the file. 
+
+The remaining folders store the output results, parameter setting and sumamry tables for each step in the work flow.
+
+`file.gitignore` records the file types don't need to sync with github, eg. `1_data`.
+
+`readme` file offers instruction for the whole repository desgin and some useful linux commands.
