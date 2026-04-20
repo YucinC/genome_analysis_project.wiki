@@ -649,26 +649,4 @@ These points are required if the BUSCO section is used as one of the additional 
 BUSCO confirmed that both assemblies are highly complete at the conserved-gene level.  
 However, when BUSCO is interpreted together with QUAST, the **final Canu assembly** is still preferred because it combines high completeness with much stronger contiguity.
 
----
 
-# Final summary
-
-The preprocessing and assembly workflow can be summarized as follows:
-
-1. **FastQC** identified the major technical issues in the short-read data.
-2. **Trimmomatic** removed low-quality tails and adapters, improving the data for downstream analyses.
-3. **SPAdes** produced a highly complete but fragmented draft assembly.
-4. **Canu** initially failed because of low effective coverage, but after rerunning it produced a much more contiguous final assembly.
-5. **QUAST** and **BUSCO** together showed that the final Canu assembly was the best student-generated draft assembly, although it still did not surpass the published reference genome as a finished assembly.
-
----
-
-# Items to complete later
-
-To make this Wiki section fully ready for submission, the following details should still be added:
-
-- exact number or percentage of reads discarded after trimming
-- exact Trimmomatic summary values
-- any post-trimming MultiQC summary plots if you want visual support
-- the specific BUSCO IDs for fragmented and duplicated genes
-- optional QUAST screenshots or tables for direct comparison
