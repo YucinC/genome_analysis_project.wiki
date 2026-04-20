@@ -1,8 +1,10 @@
-## 1. Data preprocessing
 
-### 1.1 FastQC
 
-#### Purpose
+# 1. Data preprocessing
+
+## 1.1 FastQC
+
+### Purpose
 
 FastQC was used as the first quality control step for the **short-read datasets** in this project.  
 The main goal was to detect technical problems before downstream analyses such as trimming, assembly, and read mapping.
@@ -17,7 +19,7 @@ The FastQC reports were used to inspect:
 - sequence duplication levels
 - sequence length distribution
 
-#### Input data checked
+### Input data checked
 
 FastQC was applied to the short-read datasets, including:
 
@@ -30,15 +32,15 @@ FastQC was applied to the short-read datasets, including:
 FastQC was **not considered appropriate for Nanopore reads** in this project, because the Nanopore data were provided as `.fasta.gz` files and therefore did not contain per-base quality scores.  
 PacBio long reads were also not the main focus of FastQC-based quality interpretation here, because the main quality assessment for long-read assembly was instead reflected during assembly and assembly evaluation.
 
-#### How is the quality of the data?
+### How is the quality of the data?
 
-##### Illumina genomic reads
+#### Illumina genomic reads
 
 The Illumina genomic reads showed overall acceptable quality.  
 The main issue was that **read 2 showed a decline in quality toward the 3′ end**, suggesting that trimming of low-quality trailing bases was necessary.  
 Adapter contamination appeared to be limited, so the main problem was not adapters but declining terminal quality.
 
-##### Raw RNA-seq reads
+#### Raw RNA-seq reads
 
 For both the BHI and serum RNA-seq raw reads, the FastQC reports suggested that the raw data required trimming.
 
@@ -56,7 +58,7 @@ For that reason, the most informative FastQC modules for trimming decisions were
 - **Adapter Content**
 - **Overrepresented Sequences**
 
-##### Trimmed RNA-seq reads
+#### Trimmed RNA-seq reads
 
 After trimming, the RNA-seq read quality improved clearly.
 
@@ -66,7 +68,7 @@ Observed changes:
 - terminal read quality improved
 - the trimmed data were more suitable for mapping and expression analysis
 
-##### Tn-seq reads
+#### Tn-seq reads
 
 The Tn-seq datasets did not show strong evidence of adapter contamination.  
 Based on the low adapter content, these datasets appeared less affected by the types of technical contamination seen in the raw RNA-seq data.
@@ -90,7 +92,7 @@ The FastQC “fails” observed in this project can be explained by several diff
 So, not every FastQC fail has the same meaning.  
 Some fails reflect **real technical problems that should be corrected**, while others are expected because of the biological or library-specific properties of the dataset.
 
-#### Conclusion
+### Conclusion
 
 The FastQC step showed that:
 
@@ -104,9 +106,9 @@ This step directly informed the trimming strategy used in the next stage.
 
 ---
 
-### 1.2 Trimmomatic
+## 1.2 Trimmomatic
 
-#### Purpose
+### Purpose
 
 Trimmomatic was used to remove technical artifacts and low-quality sequence from the short-read datasets before downstream analysis.  
 The main aims were:
@@ -116,7 +118,7 @@ The main aims were:
 - improve the overall quality of reads used for assembly and mapping
 - discard reads that became too short after trimming
 
-#### Why trimming was needed
+### Why trimming was needed
 
 The FastQC reports suggested two main reasons for trimming:
 
@@ -144,7 +146,7 @@ The following Trimmomatic-related settings were used or considered central in th
 - `-phred33`  
   specifies Phred+33 quality encoding, which is standard for modern Illumina data
 
-#### What quality threshold was chosen, and why?
+### What quality threshold was chosen, and why?
 
 A threshold of **Q20** was used for trailing and sliding-window trimming.  
 This is a common compromise between retaining enough data and removing clearly unreliable base calls.
@@ -162,18 +164,18 @@ Using `TRAILING:20` and `SLIDINGWINDOW:4:20` therefore provided a reasonable bal
 
 This is an important point to report, because the amount of discarded data affects how much coverage remains for downstream analyses.
 
-#### How can trimming affect downstream analyses?
+### How can trimming affect downstream analyses?
 
 Trimming has both benefits and trade-offs.
 
-##### Benefits
+#### Benefits
 
 - improves read quality before mapping or assembly
 - reduces technical artifacts caused by adapters
 - decreases the number of unreliable terminal bases
 - can improve alignment accuracy and reduce false positives in downstream analyses
 
-##### Trade-offs
+#### Trade-offs
 
 - reduces the total number of retained reads
 - may reduce effective depth if trimming is very aggressive
@@ -181,7 +183,7 @@ Trimming has both benefits and trade-offs.
 
 In this project, trimming was justified because the quality issues detected by FastQC were likely to interfere with later analyses if left uncorrected.
 
-#### How is the quality after trimming?
+### How is the quality after trimming?
 
 Post-trimming FastQC indicated that the read quality improved substantially.
 
@@ -193,27 +195,9 @@ Main improvements:
 
 This supports the conclusion that the trimming step successfully removed the main technical issues without obviously over-processing the data.
 
-#### Conclusion
+### Conclusion
 
 Trimmomatic was an important preprocessing step because it converted technically problematic short-read data into cleaner input for downstream analyses.  
 The FastQC re-check after trimming showed that the preprocessing strategy worked as intended.
 
 ---
-
-
-----
-
-### 2. Gene assembly
-
-#### 2.1 Spades
-
-#### 2.2 Canu
-
----
-
-### 3. Assembly evaluation
-
-#### 3.1 QUAST
-
-
-#### 3.2 BUSCO
