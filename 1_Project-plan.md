@@ -1,4 +1,4 @@
-### 1. Aim of project
+### 1.1. Aim of project
 
 The overall aim of this project is to reproduce the main analyses of the study on E. faecium survival and growth in human serum, and to further extend the study through additional analyses in order to better understand the genetic basis and biological mechanisms underlying bloodstream adaptation and pathogenicity.
 
@@ -19,7 +19,7 @@ The following plan is designed based on the specified questions. And question 1-
 
 ---
 
-### 2. Analysis
+### 1.2. Analysis
 
 | Analysis block | Analysis method in this project | Software in this project | Input data | Data source | Reason for the project choice | Estimated time (2 cores) |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ The following plan is designed based on the specified questions. And question 1-
 | RNA-seq read alignment | Alignment of bacterial RNA-seq reads against the assembled genome | BWA | Clean RNA-seq reads (FASTQ) + assembled genome (FASTA) | RNA-seq dataset from ENA PRJEB19025; reference genome from this study | Among the provided aligners, BWA is the most suitable listed option for bacterial RNA reads aligned to a bacterial reference genome. | ~15–20 min per paired-end dataset |
 | Differential expression analysis | Read counting followed by differential expression testing | HTSeq + DESeq2 | Aligned RNA-seq reads (BAM) + genome annotation (GFF) | BAM files generated from RNA-seq alignment + annotation from Prokka | Since Rockhopper is not in the provided software sheet, HTSeq + DESeq2 is the clearest standard replacement using the available tools. | ~4h |
  
-### 3. Extra analyses
+### 1.3. Extra analyses
 
 | Analysis question | Software | Required input | Expected output | Estimated time (2 cores) |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ The following plan is designed based on the specified questions. And question 1-
 | Identify essential genes for growth in human serum based on the Tn-Seq data analysis | DESeq2 | Gene-level count matrix derived from Tn-seq insertion data; sample information table | Differential abundance results highlighting genes significantly depleted after growth in human serum | few min |
 
 ---
-### 4. Planned Analyses sequence
+### 1.4. Planned Analyses sequence
 | Step | Research content | Software | Estimated time (2 cores) |
 |---|---|---|---|
 | 1 | Quality check of Illumina reads before and after preprocessing | FastQC | ~10 min |
@@ -67,7 +67,7 @@ The following plan is designed based on the specified questions. And question 1-
 
 ---
 
-### 5. Time frame and checkpoints 
+### 1.5. Time frame and checkpoints 
 
 
 
@@ -89,7 +89,7 @@ The following plan is designed based on the specified questions. And question 1-
 
 ---
 
-### 6. Project directory and file arrangement
+### 1.6. Project directory and file arrangement
 ![project_image](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image.png)
 
 The folder `0_project_plan_and_literature` contains the planning documents, research questions, literature files, and background materials that define the scope of the project.
