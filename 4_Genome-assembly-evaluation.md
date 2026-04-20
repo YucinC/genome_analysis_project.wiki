@@ -1,6 +1,4 @@
-# 3. Assembly evaluation
-
-## 3.1 QUAST
+## 4.1 QUAST
 
 ### Purpose
 
@@ -89,7 +87,7 @@ QUAST showed that both assemblies recovered most of the genome, but the final Ca
 
 ---
 
-## 3.2 BUSCO
+## 4.2 BUSCO
 
 ### Purpose
 
