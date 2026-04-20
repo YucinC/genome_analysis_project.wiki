@@ -1,6 +1,4 @@
-# 1. Data preprocessing
-
-## 1.1 FastQC
+## 2.1 FastQC
 
 ### Purpose
 
@@ -104,7 +102,7 @@ This step directly informed the trimming strategy used in the next stage.
 
 ---
 
-## 1.2 Trimmomatic
+## 2.2 Trimmomatic
 
 ### Purpose
 
