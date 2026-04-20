@@ -1,5 +1,3 @@
-# 2. Gene assembly
-
 ## Overview
 
 Two assemblers were used in this project:
@@ -19,7 +17,7 @@ So, a near-complete assembly would ideally approach **7 complete replicons**, al
 
 ---
 
-## 2.1 SPAdes
+## 3.1 SPAdes
 
 ### Purpose
 
@@ -131,7 +129,7 @@ Its main strength is likely higher short-read-supported local sequence accuracy,
 
 ---
 
-## 2.2 Canu
+## 3.2 Canu
 
 ### Purpose
 
