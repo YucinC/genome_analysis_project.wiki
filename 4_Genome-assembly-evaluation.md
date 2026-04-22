@@ -58,9 +58,9 @@ This was appropriate because *E. faecium* is a bacterial genome.
 
 ### BUSCO comparison
 canu
-![alt text](image-21.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-21.png)
 spades
-![alt text](image-22.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-22.png)
 
 | Assembly | Complete | Single-copy | Duplicated | Fragmented | Missing | Contigs | Total length (bp) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -75,9 +75,9 @@ However, BUSCO did not distinguish the two assemblies in terms of structural qua
 
 ### Fragmented and duplicated BUSCO genes
 canu
-![alt text](image-18.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-18.png)
 spades
-![alt text](image-19.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-19.png)
 
 
 ### Conclusion

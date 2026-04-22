@@ -28,8 +28,8 @@ These files are useful for checking assembly contiguity, graph complexity, and t
 
 The raw SPAdes assembly contained **126 contigs**, which can be checked directly from `contigs.fasta` by counting sequence headers. The **largest contig** was **714,133 bp**.
 
-![alt text](image-16.png)
-![alt text](image-17.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-16.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-17.png)
 
 ### Interpretation
 
@@ -98,7 +98,7 @@ canu \
 ### Assembly result
 
 After parameter adjustment and rerunning, the final Canu assembly improved substantially:
-![alt text](image-2.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-2.png)
 - **10 contigs**
 - **total length:** 3,115,034 bp
 - **largest contig:** 2,762,475 bp
