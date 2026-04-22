@@ -2,19 +2,17 @@
 
 ### Purpose
 
-QUAST was used to evaluate assembly quality by comparing general assembly statistics and, where relevant, by comparing the assemblies with the public reference genome.
-
-Key QUAST-style metrics include:
+QUAST was used to compare the assemblies using standard assembly statistics, including:
 
 - number of contigs
 - total assembly length
 - largest contig
 - N50
-- length distribution of contigs above different thresholds
+- length distribution under different contig thresholds
 
-### Reference assembly used for comparison
+### Reference genome
 
-The public *E. faecium* E745 reference consists of one chromosome and six plasmids:
+The public *E. faecium* E745 reference genome consists of one chromosome and six plasmids:
 
 | Replicon | Size (bp) | Accession |
 |---|---:|---|
@@ -26,64 +24,24 @@ The public *E. faecium* E745 reference consists of one chromosome and six plasmi
 | pE745-5 | 55,167 | CP014534 |
 | pE745-6 | 65,558 | CP014535 |
 
-Expected total reference size:
+Expected total genome size: **3,168,410 bp**
 
-- **3,168,410 bp**
+### QUAST comparison
 
-### How do the assemblies compare with the reference?
+| Assembly | Total length (bp) | Largest contig (bp) | Contigs (filtered) | Interpretation |
+|---|---:|---:|---:|---|
+| SPAdes | 3,126,575 | 714,133 | 36 | More fragmented |
+| Canu | 3,115,034 | 2,762,475 | 10 | Much more contiguous |
 
-#### SPAdes
+### Interpretation
 
-- total length: **3,126,575 bp**
-- more fragmented
-- largest contig: **714,133 bp** in the filtered comparison
+Both assemblies recovered most of the expected genome size, but both were slightly shorter than the public reference. This may reflect unresolved repeats, incomplete plasmid reconstruction, collapsed regions, or differences in assembly input and sequencing technology.
 
-#### Canu
-
-- total length: **3,115,034 bp**
-- much fewer contigs
-- largest contig: **2,762,475 bp**
-
-### What could explain the differences from the reference assembly?
-
-Several factors may explain why the student assemblies differ from the public reference:
-
-1. **repeat resolution**
-   repetitive genomic or plasmid regions may remain unresolved or collapsed
-
-2. **plasmid complexity**
-   plasmids can be fragmented, missed, or merged incorrectly in draft assemblies
-
-3. **coverage limitations**
-   long-read assembly quality is highly sensitive to usable read coverage
-
-4. **different sequencing technologies**
-   long reads help contiguity, while short reads help local accuracy; each technology introduces different strengths and limitations
-
-5. **lack of manual finishing**
-   a published reference genome is usually more polished and carefully curated than a coursework draft assembly
-
-6. **filtering thresholds**
-   QUAST statistics can change depending on whether very short contigs are included or excluded
-
-### Is the student assembly better or worse than the public assembly?
-
-The public reference assembly is still better as a **finished reference genome**, because it resolves the genome into the expected chromosome-plus-plasmid structure.
-
-However, the final Canu assembly is still a strong draft assembly for coursework purposes because it is:
-
-- highly complete by BUSCO
-- much more contiguous than the SPAdes draft
-- close to chromosome-scale for its largest contig
-
-So the best conclusion is:
-
-- **the public assembly is better as a finished reference**
-- **the final Canu assembly is the stronger draft assembly among the student-generated assemblies**
+The main QUAST result is that the **Canu assembly was much more contiguous**, while the **SPAdes assembly remained more fragmented**.
 
 ### Conclusion
 
-QUAST showed that both assemblies recovered most of the genome, but the final Canu assembly had much stronger contiguity, while the public reference remained the most complete and best-resolved genome representation overall.
+Based on QUAST, the final Canu assembly was the stronger draft assembly in terms of contiguity, although the public reference genome remained the best-resolved finished assembly.
 
 ---
 
@@ -91,71 +49,45 @@ QUAST showed that both assemblies recovered most of the genome, but the final Ca
 
 ### Purpose
 
-BUSCO was used as an additional assembly evaluation method to estimate how complete the assemblies were in terms of expected conserved single-copy bacterial genes.
+BUSCO was used to evaluate assembly completeness based on expected conserved single-copy bacterial genes.
 
-### Which BUSCO dataset was used, and why?
+### BUSCO dataset
 
-The BUSCO lineage used for this bacterial genome was:
+The lineage dataset used was: **`bacteria_odb12`**
+This was appropriate because *E. faecium* is a bacterial genome.
 
-- **`bacteria_odb12`**
+### BUSCO comparison
+canu
+![alt text](image-21.png)
+spades
+![alt text](image-22.png)
 
-This is appropriate because *Enterococcus faecium* is a bacterium, so a bacterial conserved ortholog set provides a relevant completeness benchmark.
-
-### Final BUSCO results
-
-#### Canu assembly
-
-- Complete BUSCOs: **98.3%**
-- Single-copy: **96.6%**
-- Duplicated: **1.7%**
-- Fragmented: **1.7%**
-- Missing: **0.0%**
-- Number of contigs: **10**
-- Total length: **3,115,034 bp**
-
-#### SPAdes assembly
-
-- Complete BUSCOs: **98.3%**
-- Single-copy: **96.6%**
-- Duplicated: **1.7%**
-- Fragmented: **1.7%**
-- Missing: **0.0%**
-- Number of contigs: **126**
-- Total length: **3,126,575 bp**
+| Assembly | Complete | Single-copy | Duplicated | Fragmented | Missing | Contigs | Total length (bp) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SPAdes | 98.3% | 96.6% | 1.7% | 1.7% | 0.0% | 126 | 3,126,575 |
+| Canu | 98.3% | 96.6% | 1.7% | 1.7% | 0.0% | 10 | 3,115,034 |
 
 ### Interpretation
 
-Both assemblies achieved essentially the same BUSCO completeness, which means that both recovered nearly all expected conserved bacterial genes.
+BUSCO showed that both assemblies recovered nearly all expected conserved bacterial genes. Therefore, both assemblies were highly complete at the gene-content level.
 
-This suggests that:
+However, BUSCO did not distinguish the two assemblies in terms of structural quality. Although the BUSCO scores were essentially identical, the QUAST results showed a clear difference in contiguity. This means that the main difference between SPAdes and Canu was not gene recovery, but fragmentation and large-scale assembly structure.
 
-- the assemblies are both **gene-complete enough** for many downstream analyses
-- the main difference between them is not core gene recovery
-- the main difference is **contiguity**
+### Fragmented and duplicated BUSCO genes
+canu
+![alt text](image-18.png)
+spades
+![alt text](image-19.png)
 
-Therefore, BUSCO alone does not tell the whole story.  
-Two assemblies can have similar BUSCO scores but still differ strongly in:
-
-- fragmentation
-- structural correctness
-- plasmid resolution
-- repeat resolution
-
-That is exactly what happened here: SPAdes and Canu looked similar by BUSCO, but Canu was much better by contiguity metrics.
-
-### Fragmented and multi-copy BUSCO genes
-
-`TODO: inspect the full BUSCO table and record:`
-
-- one BUSCO gene marked as **Fragmented**
-- why it may have been marked as fragmented
-- one BUSCO gene marked as **Duplicated / Multi-copy**
-- how many copies were detected
-- the likely function of that gene
-
-These points are required if the BUSCO section is used as one of the additional analyses for a grade 5 answer.
 
 ### Conclusion
 
-BUSCO confirmed that both assemblies are highly complete at the conserved-gene level.  
-However, when BUSCO is interpreted together with QUAST, the **final Canu assembly** is still preferred because it combines high completeness with much stronger contiguity.
+BUSCO confirmed that both assemblies were highly complete, but when combined with QUAST, the final Canu assembly was still the preferred assembly because it had the same completeness with much stronger contiguity.
+
+---
+
+## Overall conclusion
+
+Both SPAdes and Canu produced assemblies that recovered most of the *E. faecium* E745 genome. SPAdes generated a useful draft assembly with high completeness, but it remained fragmented. After rerunning with adjusted parameters, Canu produced a much more contiguous assembly while maintaining the same BUSCO completeness.
+
+Therefore, the **final Canu assembly** was considered the more suitable assembly for downstream genome-level analyses in this project.
