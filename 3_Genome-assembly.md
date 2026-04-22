@@ -1,278 +1,116 @@
-## Overview
 
-Two assemblers were used in this project:
-
-- **SPAdes**
-- **Canu**
-
-These two assemblies were informative to compare because they differ both in **assembly algorithm** and in the **type of sequencing reads emphasized**.
-
-A biologically realistic expectation for *E. faecium* E745 is not an assembly with hundreds of contigs.  
-The public reference consists of:
-
-- **1 chromosome**
-- **6 plasmids**
-
-So, a near-complete assembly would ideally approach **7 complete replicons**, although in practice repeats, coverage limitations, unresolved plasmids, and sequencing errors often increase fragmentation.
-
----
-
-## 3.1 SPAdes
+## 3.1 Genome assembly with SPAdes
 
 ### Purpose
 
-SPAdes was used to generate an assembly from short-read-supported data, with a workflow suitable for bacterial genome assembly.  
-In this project, the assembly was run using:
+SPAdes was used to generate a hybrid bacterial genome assembly from paired-end Illumina reads and PacBio reads. The `--isolate` mode was selected because the target genome was a bacterial isolate.
 
-- paired-end Illumina genomic reads
-- PacBio reads merged into a single file for the hybrid assembly input
+### Assembly strategy
 
-The `--isolate` mode was used because the target was a bacterial isolate genome.
+SPAdes uses a **de Bruijn graph** approach. In this method, reads are split into overlapping **k-mers**, which are then used to reconstruct the genome.
 
-### Why SPAdes?
+- **Small k-mers** improve connectivity in low-coverage regions, but can increase ambiguity in repeats.
+- **Large k-mers** improve repeat resolution, but require better read quality and coverage.
+- SPAdes addresses this by using **multiple k-mer sizes** internally.
 
-SPAdes is widely used for bacterial genome assembly and is particularly suitable when accurate short reads are available.  
-It is based on a **de Bruijn graph** strategy and performs well for microbial genomes, especially when read quality is high and coverage is sufficient.
+### Main output files
 
-### What information can be obtained from assembler output?
-
-SPAdes produces several useful outputs and intermediate files, including:
+The main SPAdes output files were:
 
 - `contigs.fasta`
 - `scaffolds.fasta`
 - assembly graph files
-- log files reporting k-mer stages and progress
+- log files
 
-These outputs help evaluate:
+These files are useful for checking assembly contiguity, graph complexity, and the overall progress of the assembly.
 
-- assembly contiguity
-- total assembly size
-- number of contigs/scaffolds
-- whether graph complexity suggests unresolved repeats or ambiguous structures
+### Raw assembly result
 
-### What intermediate steps generate informative output?
+The raw SPAdes assembly contained **126 contigs**, which can be checked directly from `contigs.fasta` by counting sequence headers. The **largest contig** was **714,133 bp**.
 
-SPAdes is informative because it reports progress through multiple internal stages, such as:
-
-- read error correction
-- graph construction
-- graph simplification
-- iterative assembly over multiple k-mer sizes
-
-These steps can reveal whether the assembly is being limited by low coverage, graph ambiguity, or unresolved repeats.
-
-### What are k-mers, and why do they matter?
-
-A **k-mer** is a sequence fragment of length *k*.  
-In de Bruijn graph assembly, reads are broken into overlapping k-mers to reconstruct the genome.
-
-#### Small k-mers
-
-Benefits:
-
-- connect reads more easily
-- help in low-coverage regions
-
-Problems:
-
-- increase ambiguity in repetitive regions
-- can collapse similar sequences together
-
-#### Large k-mers
-
-Benefits:
-
-- better resolution of repeats
-- more specific graph connections
-
-Problems:
-
-- require better coverage and higher read quality
-- may fragment the assembly if the data are noisy or sparse
-
-SPAdes addresses this by using **multiple k-mer sizes**, which is one reason it works well for bacterial assemblies.
-
-### Assembly result
-
-The SPAdes assembly was more fragmented than the final Canu assembly.
-
-Results from later evaluation showed:
-
-- **126 contigs** in the BUSCO-evaluated assembly output
-- **total length:** 3,126,575 bp
-- **N50:** 293 kb
-- **BUSCO completeness:** 98.3%
-
-In a later QUAST-based comparison using filtered contig thresholds, the SPAdes assembly corresponded to:
-
-- **36 contigs**
-- **largest contig:** 714,133 bp
-
-This shows that the raw assembly was fragmented, but a subset of longer contigs contained most of the assembled sequence.
+![alt text](image-16.png)
+![alt text](image-17.png)
 
 ### Interpretation
 
-The SPAdes assembly recovered a large proportion of the genome and achieved high BUSCO completeness, which suggests that most expected bacterial core genes were present.  
-However, the assembly remained fragmented compared with the more contiguous Canu result.
+The SPAdes assembly recovered a large proportion of the genome, but it was still relatively fragmented. This is likely related to repeat structure, plasmid complexity, and the limitations of graph-based assembly in difficult regions.
 
-This fragmentation is likely related to:
+### Transition to evaluation
 
-- repeat structures
-- plasmid complexity
-- limitations of short-read graph resolution
-- differences in input data type and assembly strategy
-
-### Conclusion
-
-SPAdes produced a biologically informative draft assembly with high completeness, but it was clearly more fragmented than the final Canu assembly.  
-Its main strength is likely higher short-read-supported local sequence accuracy, while its main limitation here was lower contiguity.
+A more formal comparison of assembly quality was performed using **QUAST** and **BUSCO**, as raw assembler output alone is not sufficient to assess overall assembly quality.
 
 ---
 
-## 3.2 Canu
+## 3.2 Genome assembly with Canu
 
 ### Purpose
 
-Canu was used for long-read assembly of the *E. faecium* genome using Nanopore data.
+Canu was used for long-read assembly based on Nanopore reads.
 
-Input used here:
+Input used in this analysis:
 
 - Nanopore reads: `E745_all.fasta.gz`
 - estimated genome size: **2.8 Mb**
 
-### Why Canu?
+### Assembly strategy
 
-Canu is designed for noisy long-read data and follows an **overlap-layout-consensus (OLC)** strategy rather than a de Bruijn graph strategy.  
-This makes it especially useful for resolving large repetitive structures and producing longer contigs from long sequencing reads.
+Canu uses an **overlap-layout-consensus (OLC)** strategy, which is well suited for noisy long-read data. Unlike de Bruijn graph assemblers, Canu is designed to use long-read overlap information to build more contiguous assemblies.
 
-### What does the read-correction step do?
-
-Some assemblers, including Canu, perform **read correction** before the actual assembly.  
-This step attempts to improve raw long reads by using overlaps between reads to reduce sequencing errors.
-
-In practical terms, read correction:
-
-- identifies agreement among overlapping reads
-- corrects likely sequencing mistakes
-- improves the reliability of the reads entering assembly
-- can increase assembly contiguity and reduce false branches
-
-This is especially important for Nanopore data, which usually have higher raw error rates than Illumina data.
+Canu also performs **read correction** before the final assembly step. This correction step reduces sequencing errors by comparing overlaps among reads and improves the quality of the input used for contig construction.
 
 ### Initial assembly problem
 
-The first Canu run reported that the read coverage was too low:
+The first Canu run report error.
+```bash
+-- Corrected reads saved in 'E745_canu.correctedReads.fasta.gz'. 
+-- Finished stage 'cor-dumpCorrectedReads', reset canuIteration. 
+-- -- ERROR: Read coverage (2.59) lower than allowed. -- ERROR: stopOnLowCoverage = 10 
+-- ERROR: 
+-- ERROR: This could be caused by an incorrect genomeSize or poor 
+-- ERROR: quality reads that cound not be sufficiently corrected. 
+-- ERROR: 
+-- ERROR: You can force Canu to continue by decreasing parameter 
+-- ERROR: stopOnLowCoverage (and possibly minInputCoverage too). 
+-- ERROR: Be warned that the quality of corrected reads and/or 
+-- ERROR: contiguity of contigs will be poor. 
+-- ABORT: ABORT: canu 2.3 ABORT: Don't panic, but a mostly harmless error occurred and Canu stopped. ABORT: Try restarting. If that doesn't work, ask for help. ABORT:
+```
+- reported read coverage: **2.59**
+- default `stopOnLowCoverage`: **10**
 
-- read coverage: **2.59**
-- default `stopOnLowCoverage = 10`
+This suggested that the usable long-read coverage was insufficient under the default settings, so the low-coverage thresholds had to be relaxed before rerunning the assembly. So the  `stopOnLowCoverage` is changed to 2.
 
-This suggested that either:
+```bash
+canu \
+  -p "${PREFIX}" \
+  -d "${OUTDIR}" \
+  genomeSize="${GENOME_SIZE}" \  # 2.8m
+  useGrid=false \
+  maxThreads=2 \
+  corThreads=2 \
+  corConcurrency=1 \
+  stopOnLowCoverage=2 \
+  minInputCoverage=1 \
+  samtools="$(which samtools)" \
+  -pacbio "${PACBIO_MERGED}"
+```
 
-- the effective coverage was too low
-- the genome size estimate and usable read content were mismatched
-- the read set was insufficiently informative for standard correction/assembly settings
+### Assembly result
 
-To continue the run, the low-coverage thresholds had to be relaxed.
-
-### First Canu result
-
-The first assembly attempt was clearly poor.
-
-Results:
-
-- **44 contigs**
-- **total length:** 367,099 bp
-- **N50:** 10 kb
-- **BUSCO:**  
-  - Complete: 0.0%  
-  - Fragmented: 5.2%  
-  - Missing: 94.8%
-
-This indicated that the assembly was incomplete and unsuitable for downstream analysis.
-
-### Final Canu result
-
-After revising the run and redoing the assembly, the final Canu assembly improved dramatically.
-
-Results:
-
+After parameter adjustment and rerunning, the final Canu assembly improved substantially:
+![alt text](image-2.png)
 - **10 contigs**
 - **total length:** 3,115,034 bp
-- **N50:** ~2 Mb
 - **largest contig:** 2,762,475 bp
+- **N50:** ~2 Mb
 - **BUSCO completeness:** 98.3%
 
-This final result was much more contiguous and much more complete than the initial Canu attempt.
 
-### Do different assemblers give the same result?
 
-No.  
-Even when they target the same genome, different assemblers often produce different results because they differ in:
+### Interpretation
 
-- assembly algorithm
-- assumptions about sequencing errors
-- handling of repeats
-- internal correction strategies
-- sensitivity to coverage and read length
+Compared with SPAdes, the final Canu assembly was much more contiguous and structurally more suitable for downstream analyses such as chromosome-level interpretation, plasmid organization, and genome annotation on longer contigs.
 
-In this project, the comparison is also influenced by the fact that the assemblies were not purely built from the exact same input data types.  
-Therefore, the observed differences reflect both:
+### Transition to evaluation
 
-- **assembler-specific behavior**
-- **differences between short-read-supported and long-read-supported assembly input**
-
-### Which assembly is more suitable for downstream analyses?
-
-The **final Canu assembly** was more suitable for downstream analyses that benefit strongly from contiguity, such as:
-
-- structural interpretation
-- plasmid/chromosome organization
-- genome-wide annotation on longer continuous contigs
-
-This is because it had:
-
-- fewer contigs
-- a much larger largest contig
-- a much higher N50
-- the same BUSCO completeness as the SPAdes assembly
-
-### Which assembly is more accurate?
-
-This depends on what is meant by “accurate”.
-
-- If **structural contiguity** is the priority, the final Canu assembly appears better.
-- If **single-base accuracy** is the priority, short-read-supported assemblies can sometimes have an advantage because Illumina reads usually have lower raw error rates.
-
-So, in this project:
-
-- **Canu** appears more accurate at the large-scale structural level
-- **SPAdes/hybrid short-read-supported assembly** may still be relevant when discussing local nucleotide accuracy
-
-### Compare total assembly length to expected genome size
-
-The expected genome structure from the public reference is:
-
-- chromosome: 2,765,010 bp
-- plasmids: 223,688 + 32,423 + 9,310 + 17,254 + 55,167 + 65,558 bp
-
-Expected total size:
-
-- **3,168,410 bp**
-
-Compared with this:
-
-- **SPAdes:** 3,126,575 bp
-- **Canu:** 3,115,034 bp
-
-So both assemblies were slightly shorter than the public reference, suggesting that some sequence may still be collapsed, fragmented, filtered, or not fully recovered.
-
-### Conclusion
-
-The final Canu assembly was the best assembly for downstream genome-level interpretation in this project because it combined:
-
-- high completeness
-- low fragmentation
-- large contigs
-- a chromosome-sized largest contig
-
-However, the comparison should be interpreted carefully because the assemblies do not reflect only algorithmic differences; they also reflect different sequencing inputs.
+Because raw assembly size and contig count alone are not enough to judge assembly quality, the final comparison was based on **QUAST** and **BUSCO** results.
