@@ -2,8 +2,7 @@
 
 ### Purpose
 
-FastQC was used as the first quality control step for the **short-read datasets** in this project.  
-The main goal was to detect technical problems before downstream analyses such as trimming, assembly, and read mapping.
+FastQC was used as the first quality control step for the **short-read datasets** in this project. The main goal was to detect technical problems before downstream analyses such as trimming, assembly, and read mapping.
 
 The FastQC reports were used to inspect:
 
@@ -15,20 +14,20 @@ The FastQC reports were used to inspect:
 - sequence duplication levels
 - sequence length distribution
 
-### Input data checked
+### Input data
 
 FastQC was applied to the short-read datasets, including:
 
 - Illumina genomic reads
-- RNA-seq raw reads from BHI
-- RNA-seq raw reads from serum
-- RNA-seq trimmed reads
-- Tn-seq reads
+- RNA-seq raw reads from BHI & serum
+- RNA-seq trimmed reads BHI & serum
+- Tn-seq reads from BHI & serum & high nutrition serum
 
-FastQC was **not considered appropriate for Nanopore reads** in this project, because the Nanopore data were provided as `.fasta.gz` files and therefore did not contain per-base quality scores.  
-PacBio long reads were also not the main focus of FastQC-based quality interpretation here, because the main quality assessment for long-read assembly was instead reflected during assembly and assembly evaluation.
+**To be mentioned:**
+1. FastQC was **not considered appropriate for Nanopore reads** in this project, because the Nanopore data were provided as `.fasta.gz` files and therefore did not contain per-base quality scores.  
+2. PacBio long reads were also not the main focus of FastQC-based quality interpretation here, because the main quality assessment for long-read assembly was instead reflected during assembly and assembly evaluation.
 
-### How is the quality of the data?
+### Quality of the data
 
 #### Illumina genomic reads
 
@@ -36,35 +35,83 @@ The Illumina genomic reads showed overall acceptable quality.
 The main issue was that **read 2 showed a decline in quality toward the 3′ end**, suggesting that trimming of low-quality trailing bases was necessary.  
 Adapter contamination appeared to be limited, so the main problem was not adapters but declining terminal quality.
 
+**And the results are shown as below:**
+![alt text](image-1.png)
+Two sequence have < 1% reads made up of overrepresented sequence.
+For more detailed results, can check `7_results_git\preprocessing\multiqc_report_illumina.html`
+
+
+
 #### Raw RNA-seq reads
 
-For both the BHI and serum RNA-seq raw reads, the FastQC reports suggested that the raw data required trimming.
+For both the BHI and serum RNA-seq raw reads, the FastQC reports suggested that the raw data required trimming. Results are summarized and shown as below:
 
-Main observations:
+1. Results for rna_bh
+![alt text](image-3.png)
+![alt text](image-4.png)
+2. Results for rna_serum
+![alt text](image-5.png)
 
-- **high adapter content**, around **45%**
-- declining sequence quality toward the read ends
-- some overrepresented sequences
+Raw RNA data show **high adapter content**, around **45%**, declining sequence quality toward the read ends and some with high overrepresented sequences. 
+``For the overrepresented sequence, whether they are repilcation of genes or the adaptors sequence are unknown. And may need further check the sequence with known adaptor sequences.``
 
+**To be mentioned:**
 For RNA-seq, a warning or fail in **Per Base Sequence Content** is not automatically a sign of bad data.  
 RNA-seq libraries are not expected to behave like random genomic shotgun libraries, because transcript abundance, transcript structure, and library preparation biases can produce non-uniform base composition across read positions.  
-For that reason, the most informative FastQC modules for trimming decisions were:
-
-- **Per Base Sequence Quality**
-- **Adapter Content**
-- **Overrepresented Sequences**
+For that reason, the most informative FastQC modules for trimming decisions were: `Per Base Sequence Quality, Adapter Content and Overrepresented Sequences`
 
 #### Trimmed RNA-seq reads
-
-After trimming, the RNA-seq read quality improved clearly.
+The trimmed RNA-seq read quality improved clearly.
+1. Results for rna_bh_trimmed
+![alt text](image-9.png)
+![alt text](image-10.png)
+2. Resultes for rna_serum_trimmed
+![alt text](image-11.png)
+![alt text](image-12.png)
 
 Observed changes:
-
 - adapter content dropped to **below 5%**
 - terminal read quality improved
 - the trimmed data were more suitable for mapping and expression analysis
 
+**Problems in trimming rna_serum_raw data:**
+When deal with `trim_single_ERR1797971_pass_2.fastq.gz
+ ` and  `trim_single_ERR1797970_pass_1.fastq.gz`, error file shows `Ran out of data in the middle of a fastq entry`.
+
+Use `gzip -t *.fastq.gz` to check if the files are broken. And use
+```bash
+# code
+for f in *.fastq.gz
+do
+    echo "Checking $f"
+    zcat "$f" | awk 'END {print "lines=" NR, "mod4=" NR%4}'
+done
+
+# results
+Checking ERR1797969_1.fastq.gz
+lines=103749472 mod4=0
+Checking ERR1797969_2.fastq.gz
+lines=103749472 mod4=0
+Checking ERR1797970_1.fastq.gz
+lines=106537520 mod4=0
+Checking ERR1797970_2.fastq.gz
+lines=106537520 mod4=0
+Checking ERR1797971_1.fastq.gz
+lines=110438460 mod4=0
+Checking ERR1797971_2.fastq.gz
+lines=110438460 mod4=0
+```
+The results seem to be normal, so **run trimmomatic bash in RNA seq data of ER1797971 again** to see if the data can be normally trimmed.
+
+
+
 #### Tn-seq reads
+1. Results for tn_seq_bh
+![alt text](image-6.png)
+2. Results for tn_seq_hserum
+![alt text](image-7.png)
+3. Results for tn_seq_serum
+![alt text](image-8.png)
 
 The Tn-seq datasets did not show strong evidence of adapter contamination.  
 Based on the low adapter content, these datasets appeared less affected by the types of technical contamination seen in the raw RNA-seq data.
@@ -98,7 +145,6 @@ The FastQC step showed that:
 - Tn-seq data showed relatively low adapter contamination
 - Nanopore FASTA data were not suitable for standard FastQC interpretation
 
-This step directly informed the trimming strategy used in the next stage.
 
 ---
 
@@ -123,9 +169,11 @@ The FastQC reports suggested two main reasons for trimming:
 
 Therefore, trimming was expected to improve the reliability of downstream assembly and alignment-based analyses.
 
-### Key parameters and rationale
+### Parameters setting
+```bash
 
-The following Trimmomatic-related settings were used or considered central in this project:
+TRIM_PARAMS="ILLUMINACLIP:${ADAPTERS}:2:30:10 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:36"
+```
 
 - `ILLUMINACLIP`  
   removes adapter sequences
@@ -156,42 +204,68 @@ Using `TRAILING:20` and `SLIDINGWINDOW:4:20` therefore provided a reasonable bal
 
 ### How many reads were discarded after trimming?
 
-`TODO: insert the exact number or percentage of discarded reads from the Trimmomatic summary or MultiQC report.`
+**Trimmomatic summary for DNA and RNA datasets**
 
-This is an important point to report, because the amount of discarded data affects how much coverage remains for downstream analyses.
+| Data class | Dataset / sample | Input read pairs | Both surviving | Forward only surviving | Reverse only surviving | Dropped |
+|---|---|---:|---:|---:|---:|---:|
+| DNA | Illumina genomic DNA | 1,666,667 | 1,666,564 (99.99%) | 103 (0.01%) | 0 (0.00%) | 0 (0.00%) |
+| RNA | RNA-seq BHI, ERR1797972 | 27,078,884 | 13,467,546 (49.73%) | 11,817,441 (43.64%) | 148,033 (0.55%) | 1,645,864 (6.08%) |
+| RNA | RNA-seq BHI, ERR1797973 | 23,953,340 | 13,413,988 (56.00%) | 9,231,519 (38.54%) | 145,982 (0.61%) | 1,161,851 (4.85%) |
+| RNA | RNA-seq BHI, ERR1797974 | 23,240,177 | 12,141,681 (52.24%) | 9,645,254 (41.50%) | 127,682 (0.55%) | 1,325,560 (5.70%) |
+| RNA | RNA-seq BHI, combined summary | 74,272,401 | 39,023,215 (52.54%) | 30,694,214 (41.33%) | 421,697 (0.57%) | 4,133,275 (5.57%) |
+
+**Interpretation**
+
+- **Illumina genomic DNA** was only minimally affected by trimming.  
+  Almost all read pairs (99.99%) remained as proper paired-end reads, and no read pairs were completely discarded.
+
+- **RNA-seq BHI** was much more affected by trimming. Although only 4.85%–6.08% of read pairs were completely dropped, a large proportion of reads lost one mate and survived only as singleton reads.
+
+- Across the three **RNA-seq BHI** samples combined, only **52.54%** of input read pairs remained as proper paired-end reads, while **41.33%** survived only as forward reads.
+
+- This pattern is consistent with the **FastQC** results, which showed high adapter content and declining quality toward the 3′ ends in the raw RNA-seq data.
+
+- The difference between the DNA and RNA datasets is technically reasonable: the genomic DNA library was cleaner and more stable, whereas the RNA-seq libraries showed stronger adapter contamination and more pronounced end-quality decay.
+
+
 
 ### How can trimming affect downstream analyses?
 
-Trimming has both benefits and trade-offs.
+1. For downstream analyses, the **DNA dataset** retained almost all paired-end information after trimming, which is favorable for assembly and mapping. For example, in the Illumina genomic DNA sample, **99.99%** of read pairs remained as proper pairs and **0.00%** were completely dropped.
 
-#### Benefits
+2. In contrast, the **RNA-seq BHI datasets** were much more strongly affected. Although only **4.85%–6.08%** of read pairs were completely dropped, many reads lost one mate and survived only as singleton reads. Across the three RNA-seq BHI samples combined, only **52.54%** of input read pairs remained as proper pairs, while **41.33%** survived only as forward reads.
 
-- improves read quality before mapping or assembly
-- reduces technical artifacts caused by adapters
-- decreases the number of unreliable terminal bases
-- can improve alignment accuracy and reduce false positives in downstream analyses
+3. Trimming improved data quality by removing adapters and low-quality terminal bases, which reduced technical artifacts and made the reads more suitable for downstream mapping and assembly.
 
-#### Trade-offs
+4. This improvement is consistent with the post-trimming FastQC results: in the RNA-seq data, **adapter content decreased from ~45% to <5%**, and the strong **3′-end quality decline** was clearly reduced.
 
-- reduces the total number of retained reads
-- may reduce effective depth if trimming is very aggressive
-- if over-trimmed, short fragments may be lost and assembly contiguity or quantification sensitivity may be affected
+5. However, trimming also reduced the amount of retained paired-end data, especially in RNA-seq. Therefore, trimming was beneficial overall, but it came with the trade-off of reduced effective read depth and loss of some pairing information.
 
-In this project, trimming was justified because the quality issues detected by FastQC were likely to interfere with later analyses if left uncorrected.
+6. In this project, trimming was justified because the FastQC results showed clear quality problems that were likely to interfere with downstream analyses if left uncorrected.
 
-### How is the quality after trimming?
+---
 
-Post-trimming FastQC indicated that the read quality improved substantially.
+## 2.3 Re-FastQC
 
-Main improvements:
+### Illumina
+The paired sequences are of relatively good quality, and the sequence_2 didn't show better per base sequence quality afer trimming.
+before trimming
+![alt text](image-15.png)
+after trimming
+![alt text](image-14.png)
+And trimming of Illumina data leaves a forward only surviving sequence of 103bp.
+![alt text](image-13.png)
+![alt text](image-23.png)
+Considering the original data is of overall good quality, so we **use the orginal Illumina data for afterwards genome assembly**.
 
-- adapter content in the RNA-seq data dropped from ~45% to **<5%**
-- the strong 3′-end quality deterioration was reduced
-- the trimmed reads became more suitable for downstream mapping and assembly
+---
 
-This supports the conclusion that the trimming step successfully removed the main technical issues without obviously over-processing the data.
+### RNA raw reads
 
-### Conclusion
+Notably decrease the adaptor content and overrepresented sequence
 
-Trimmomatic was an important preprocessing step because it converted technically problematic short-read data into cleaner input for downstream analyses.  
-The FastQC re-check after trimming showed that the preprocessing strategy worked as intended.
+rna_bh
+![alt text](image-24.png)
+![alt text](image-25.png)
+
+rna_serum
