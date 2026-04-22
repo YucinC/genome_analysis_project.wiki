@@ -36,7 +36,7 @@ The main issue was that **read 2 showed a decline in quality toward the 3′ end
 Adapter contamination appeared to be limited, so the main problem was not adapters but declining terminal quality.
 
 **And the results are shown as below:**
-![alt text](image-1.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-1.png)
 Two sequence have < 1% reads made up of overrepresented sequence.
 For more detailed results, can check `7_results_git\preprocessing\multiqc_report_illumina.html`
 
@@ -47,10 +47,10 @@ For more detailed results, can check `7_results_git\preprocessing\multiqc_report
 For both the BHI and serum RNA-seq raw reads, the FastQC reports suggested that the raw data required trimming. Results are summarized and shown as below:
 
 1. Results for rna_bh
-![alt text](image-3.png)
-![alt text](image-4.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-3.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-4.png)
 2. Results for rna_serum
-![alt text](image-5.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-5.png)
 
 Raw RNA data show **high adapter content**, around **45%**, declining sequence quality toward the read ends and some with high overrepresented sequences. 
 ``For the overrepresented sequence, whether they are repilcation of genes or the adaptors sequence are unknown. And may need further check the sequence with known adaptor sequences.``
@@ -63,11 +63,11 @@ For that reason, the most informative FastQC modules for trimming decisions were
 #### Trimmed RNA-seq reads
 The trimmed RNA-seq read quality improved clearly.
 1. Results for rna_bh_trimmed
-![alt text](image-9.png)
-![alt text](image-10.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-9.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-10.png)
 2. Resultes for rna_serum_trimmed
-![alt text](image-11.png)
-![alt text](image-12.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-11.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-12.png)
 
 Observed changes:
 - adapter content dropped to **below 5%**
@@ -107,11 +107,11 @@ The results seem to be normal, so **run trimmomatic bash in RNA seq data of ER17
 
 #### Tn-seq reads
 1. Results for tn_seq_bh
-![alt text](image-6.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-6.png)
 2. Results for tn_seq_hserum
-![alt text](image-7.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-7.png)
 3. Results for tn_seq_serum
-![alt text](image-8.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-8.png)
 
 The Tn-seq datasets did not show strong evidence of adapter contamination.  
 Based on the low adapter content, these datasets appeared less affected by the types of technical contamination seen in the raw RNA-seq data.
@@ -250,12 +250,12 @@ Using `TRAILING:20` and `SLIDINGWINDOW:4:20` therefore provided a reasonable bal
 ### Illumina
 The paired sequences are of relatively good quality, and the sequence_2 didn't show better per base sequence quality afer trimming.
 before trimming
-![alt text](image-15.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-15.png)
 after trimming
-![alt text](image-14.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-14.png)
 And trimming of Illumina data leaves a forward only surviving sequence of 103bp.
-![alt text](image-13.png)
-![alt text](image-23.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-13.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-23.png)
 Considering the original data is of overall good quality, so we **use the orginal Illumina data for afterwards genome assembly**.
 
 ---
@@ -265,7 +265,7 @@ Considering the original data is of overall good quality, so we **use the orgina
 Notably decrease the adaptor content and overrepresented sequence
 
 rna_bh
-![alt text](image-24.png)
-![alt text](image-25.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-24.png)
+![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_literature/image-25.png)
 
 rna_serum
