@@ -58,8 +58,11 @@ This was appropriate because *E. faecium* is a bacterial genome.
 
 ### BUSCO comparison
 canu
+
 ![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-21.png)
+
 spades
+
 ![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-22.png)
 
 | Assembly | Complete | Single-copy | Duplicated | Fragmented | Missing | Contigs | Total length (bp) |
