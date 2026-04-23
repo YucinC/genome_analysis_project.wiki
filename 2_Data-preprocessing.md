@@ -36,7 +36,7 @@ The main issue was that **read 2 showed a decline in quality toward the 3′ end
 Adapter contamination appeared to be limited, so the main problem was not adapters but declining terminal quality.
 
 **And the results are shown as below:**
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-1.png)
+![alt text](../genome_analysis_project_wiki/images/image-1.png)
 Two sequence have < 1% reads made up of overrepresented sequence.
 For more detailed results, can check `7_results_git\preprocessing\multiqc_report_illumina.html`
 
@@ -47,10 +47,10 @@ For more detailed results, can check `7_results_git\preprocessing\multiqc_report
 For both the BHI and serum RNA-seq raw reads, the FastQC reports suggested that the raw data required trimming. Results are summarized and shown as below:
 
 1. Results for rna_bh
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-3.png)
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-4.png)
-2. Results for rna_serum
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-5.png)
+![alt text](../genome_analysis_project_wiki/images/image-3.png)
+![alt text](../genome_analysis_project_wiki/images/image-4.png)
+1. Results for rna_serum
+![alt text](../genome_analysis_project_wiki/images/image-5.png)
 
 Raw RNA data show **high adapter content**, around **45%**, declining sequence quality toward the read ends and some with high overrepresented sequences. 
 ``For the overrepresented sequence, whether they are repilcation of genes or the adaptors sequence are unknown. And may need further check the sequence with known adaptor sequences.``
@@ -63,11 +63,11 @@ For that reason, the most informative FastQC modules for trimming decisions were
 #### Trimmed RNA-seq reads
 The trimmed RNA-seq read quality improved clearly.
 1. Results for rna_bh_trimmed
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-9.png)
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-10.png)
+![alt text](../genome_analysis_project_wiki/images/image-9.png)
+![alt text](../genome_analysis_project_wiki/images/image-10.png)
 2. Resultes for rna_serum_trimmed
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-11.png)
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-12.png)
+![alt text](../genome_analysis_project_wiki/images/image-11.png)
+![alt text](../genome_analysis_project_wiki/images/image-12.png)
 
 Observed changes:
 - adapter content dropped to **below 5%**
@@ -107,11 +107,11 @@ The results seem to be normal, so **run trimmomatic bash in RNA seq data of ER17
 
 #### Tn-seq reads
 1. Results for tn_seq_bh
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-6.png)
+![alt text](../genome_analysis_project_wiki/images/image-6.png)
 2. Results for tn_seq_hserum
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-7.png)
+![alt text](../genome_analysis_project_wiki/images/image-7.png)
 3. Results for tn_seq_serum
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-8.png)
+![alt text](../genome_analysis_project_wiki/images/image-8.png)
 
 The Tn-seq datasets did not show strong evidence of adapter contamination.  
 Based on the low adapter content, these datasets appeared less affected by the types of technical contamination seen in the raw RNA-seq data.
@@ -250,12 +250,12 @@ Using `TRAILING:20` and `SLIDINGWINDOW:4:20` therefore provided a reasonable bal
 ### Illumina
 The paired sequences are of relatively good quality, and the sequence_2 didn't show better per base sequence quality afer trimming.
 before trimming
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-15.png)
+![alt text](../genome_analysis_project_wiki/images/image-15.png)
 after trimming
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-14.png)
+![alt text](../genome_analysis_project_wiki/images/image-14.png)
 And trimming of Illumina data leaves a forward only surviving sequence of 103bp.
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-13.png)
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-23.png)
+![alt text](../genome_analysis_project_wiki/images/image-13.png)
+![alt text](../genome_analysis_project_wiki/images/image-23.png)
 Considering the original data is of overall good quality, so we **use the orginal Illumina data for afterwards genome assembly**.
 
 ---
@@ -265,7 +265,89 @@ Considering the original data is of overall good quality, so we **use the orgina
 Notably decrease the adaptor content and overrepresented sequence
 
 rna_bh
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-24.png)
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-25.png)
+![alt text](../genome_analysis_project_wiki/images/image-24.png)
+![alt text](../genome_analysis_project_wiki/images/image-25.png)
 
 rna_serum
+
+The trimmed files seem to be broken and the quality check for rna_serum data always break in the middle or find the files are not complete.
+
+```bash
+# error message exapmle
+Failed to process file trim_paired_ERR1797969_pass_2.fastq.gz
+uk.ac.babraham.FastQC.Sequence.SequenceFormatException: Ran out of data in the middle of a fastq entry.  Your file is probably truncated
+```
+So we go back to the trimmed files and try to check if they are complete.
+
+```bash
+$ for f in *.fastq.gz; do
+    echo "===== $f ====="
+    gzip -t "$f" && echo "gzip: OK" || echo "gzip: BROKEN"
+done
+```
+
+And the results show:
+```bash
+===== trim_paired_ERR1797969_pass_1.fastq.gz =====
+
+gzip: trim_paired_ERR1797969_pass_1.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_paired_ERR1797969_pass_2.fastq.gz =====
+
+gzip: trim_paired_ERR1797969_pass_2.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_paired_ERR1797970_pass_1.fastq.gz =====
+
+gzip: trim_paired_ERR1797970_pass_1.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_paired_ERR1797970_pass_2.fastq.gz =====
+
+gzip: trim_paired_ERR1797970_pass_2.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_paired_ERR1797971_1.fastq.gz =====
+gzip: OK
+===== trim_paired_ERR1797971_2.fastq.gz =====
+gzip: OK
+===== trim_single_ERR1797969_pass_1.fastq.gz =====
+
+gzip: trim_single_ERR1797969_pass_1.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_single_ERR1797969_pass_2.fastq.gz =====
+
+gzip: trim_single_ERR1797969_pass_2.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_single_ERR1797970_pass_1.fastq.gz =====
+
+gzip: trim_single_ERR1797970_pass_1.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_single_ERR1797970_pass_2.fastq.gz =====
+
+gzip: trim_single_ERR1797970_pass_2.fastq.gz: unexpected end of file
+gzip: BROKEN
+===== trim_single_ERR1797971_1.fastq.gz =====
+gzip: OK
+===== trim_single_ERR1797971_2.fastq.gz =====
+gzip: OK
+```
+To check if the orginal gzip is complete or not
+```bash
+for f in *ERR1797969* *ERR1797970* *ERR1797971*; do
+    echo "===== $f ====="
+    gzip -t "$f" && echo "gzip: OK" || echo "gzip: BROKEN"
+done
+
+for f in *ERR1797969* *ERR1797970* *ERR1797971*; do
+    echo "===== $f ====="
+    zcat "$f" > /dev/null && echo "zcat: OK" || echo "zcat: BROKEN"
+done
+```
+
+The raw rna_serum seq data is complete, so we need to rerun the trimmomatic process for `ERR1797969` and `ERR1797970`.
+
+Final QC result for trimmed rna_serum raw data:
+![alt text](../genome_analysis_project_wiki/images/image26.png)
+![alt text](../genome_analysis_project_wiki/images/image27.png)
+
+The FastQC summary shows that all RNA-seq samples failed the **Overrepresented sequences** module. This indicates that some sequences occur at unusually high frequency in the libraries. In RNA-seq data, this is often associated with residual rRNA contamination, polyA/polyT enrichment, highly abundant transcripts, or other library-specific technical biases. Because the **Adapter content** module passed, these overrepresented sequences are less likely to be caused by leftover adapter contamination and are more likely to reflect biological composition or library preparation bias. To confirm this, the detailed FastQC HTML reports should be checked to identify the specific overrepresented sequences and their possible source annotations.
+
+Some samples also showed warnings or failures in **Per base sequence content** and **Per sequence GC content**. This is common in RNA-seq data and does not necessarily indicate poor data quality. Unlike whole-genome resequencing, RNA-seq libraries are strongly influenced by transcript composition, gene expression differences, library construction bias, primer bias, and possible 5′/3′ coverage bias. As a result, sequence content and GC distribution often deviate from the ideal random model expected by FastQC. These deviations were more pronounced in singleton reads, which is expected because singleton reads are usually fewer in number and more variable in length after trimming. Overall, these warnings should be noted, but they are not by themselves sufficient to reject the dataset.
