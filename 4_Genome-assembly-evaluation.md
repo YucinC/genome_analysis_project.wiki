@@ -124,6 +124,11 @@ Two comparisons were performed:
 The resulting dot plots were used together with QUAST and BUSCO results to compare the quality of the SPAdes and Canu assemblies. A clear diagonal pattern indicates good collinearity between the assembly and the reference, while fragmented or off-diagonal alignments may indicate contig breaks, repetitive regions, inversions, or assembly inconsistencies.
 
 ### Result interpretation
+Canu' s result
+![canu_mummer](images\ref_vs_canu.filtered.replot.png)
+
+Spades' result
+![canu_mummer](images\ref_vs_spades.filtered.replot.png)
 
 
 ## Overall conclusion
