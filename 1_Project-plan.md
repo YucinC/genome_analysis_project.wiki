@@ -62,7 +62,7 @@ The following plan is designed based on the specified questions. And question 1-
 | 12 | Identification of candidate genes important for growth in human serum based on Tn-seq count analysis | DESeq2 | ~30 min–2 h |
 
 #### Flowchart for project
-![project_image](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/flowchart.jpg)
+![project_image](images/flowchart.jpg)
 
 
 ---
@@ -90,7 +90,7 @@ The following plan is designed based on the specified questions. And question 1-
 ---
 
 ### 1.6. Project directory and file arrangement
-![project_image](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image.png)
+![project_image](images/image.png)
 
 The folder `0_project_plan_and_literature` contains the planning documents, research questions, literature files, and background materials that define the scope of the project.
 

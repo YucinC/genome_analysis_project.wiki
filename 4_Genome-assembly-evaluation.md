@@ -59,11 +59,11 @@ This was appropriate because *E. faecium* is a bacterial genome.
 ### BUSCO comparison
 canu
 
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-21.png)
+![alt text](images/image-21.png)
 
 spades
 
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-22.png)
+![alt text](images/image-22.png)
 
 | Assembly | Complete | Single-copy | Duplicated | Fragmented | Missing | Contigs | Total length (bp) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -78,9 +78,9 @@ However, BUSCO did not distinguish the two assemblies in terms of structural qua
 
 ### Fragmented and duplicated BUSCO genes
 canu
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-18.png)
+![alt text](images/image-18.png)
 spades
-![alt text](https://raw.githubusercontent.com/YucinC/genome_analysis_project/main/0_project_plan_and_other_files/image-19.png)
+![alt text](images/image-19.png)
 
 
 ### Conclusion
@@ -125,10 +125,10 @@ The resulting dot plots were used together with QUAST and BUSCO results to compa
 
 ### Result interpretation
 Canu' s result
-![canu_mummer](images\ref_vs_canu.filtered.replot.png)
+![canu_mummer](images/ref_vs_canu.filtered.replot.png)
 
 Spades' result
-![canu_mummer](images\ref_vs_spades.filtered.replot.png)
+![canu_mummer](images/ref_vs_spades.filtered.replot.png)
 
 
 ## Overall conclusion
