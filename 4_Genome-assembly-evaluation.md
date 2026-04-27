@@ -133,8 +133,12 @@ Spades' result
 
 ## Overall conclusion
 
-Both SPAdes and Canu produced assemblies that recovered most of the *E. faecium* E745 genome. SPAdes generated a useful draft assembly with high completeness, but it remained fragmented. After rerunning with adjusted parameters, Canu produced a much more contiguous assembly while maintaining the same BUSCO completeness.
+Both SPAdes and Canu produced assemblies that recovered most of the *E. faecium* E745 genome. The BUSCO results indicated that both assemblies had comparable gene completeness, suggesting that the major conserved bacterial gene content was largely retained in both cases.
 
-这里需要补充mummerplot中的和参考基因组比对得到的线性结果，spades的线性更好，而在基因组装的完整性上面，spades整体基因组稍微大一点，contigs更多，但是和参考基因组的线性比对效果更好，而canu虽然contigs少，但是在和参考基因组比对的时候有较大的的contigs并不是线性的关系，重叠比较多，所以虽然spades比较分散，还是选择了spades作为之后的gene annotation的自己的基因组来使用。
+However, the two assemblies showed different strengths. The SPAdes assembly was more fragmented and contained more contigs, with a slightly larger total assembly size. In contrast, the adjusted Canu assembly was more contiguous and produced fewer contigs. Based only on contiguity-related statistics, the Canu assembly appeared to be improved after parameter adjustment.
 
-Therefore, the **final Spades assembly** was considered the more suitable assembly for downstream genome-level analyses in this project.
+To further evaluate the structural consistency of the assemblies, MUMmerplot was used to compare each assembly against the published *E. faecium* E745 reference genome. The SPAdes assembly showed a clearer and more collinear alignment pattern with the reference genome, indicating that its contigs were generally consistent with the expected reference genome structure. Although the SPAdes assembly was more fragmented, most aligned regions followed the reference genome order more clearly.
+
+By contrast, the Canu assembly contained fewer and larger contigs, but the MUMmerplot comparison showed that some large contigs did not align linearly to the reference genome. Instead, several regions showed overlapping or non-collinear alignment patterns, suggesting possible structural inconsistency, repeated alignments, or unresolved assembly ambiguity.
+
+Therefore, although Canu produced a more contiguous assembly, SPAdes was considered more reliable for downstream genome-level analyses in this project because it showed better collinearity with the published E745 reference genome. The final SPAdes assembly was selected as the working assembly for subsequent gene annotation and related analyses.
