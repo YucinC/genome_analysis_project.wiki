@@ -1,4 +1,4 @@
-## 5. Genome annotation
+
 
 Genome annotation was performed to convert the selected SPAdes assembly into a biologically interpretable gene catalogue. Prokka was used for structural and basic functional annotation of the assembled genome, while eggNOG-mapper was used to provide additional orthology-based functional annotation of the predicted proteins.
 
