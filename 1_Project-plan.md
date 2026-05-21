@@ -10,7 +10,7 @@ The overall aim of this project is to reproduce the main analyses of the study o
 **And the aim can be specify to listed questions:**
 1. How can a reliable reference genome of E. faecium be assembled, evaluated, and annotated?
 2. How does the assembled genome position within the phylogenetic and mobile genetic element context of related E. faecium strains?
-3. How does gene expression in E. faecium differ between rich medium (BHI) and heat-inactivated human serum?
+3. How does gene expression in E. faecium differ between rich medium (BHI) and heat-inactivated human serum (HSerum)?
 4. Which genes and pathways are differentially expressed under serum conditions?
 5. What regulatory or functional mechanisms may underlie these differential expression patterns?
 6. How may these serum-responsive genes and mechanisms contribute to pathogenicity in humans, and what implications might they have for future therapeutic or preventive strategies?
@@ -27,10 +27,10 @@ The following plan is designed based on the specified questions. And question 1-
 | Short reads preprocessing | Adapter and quality trimming of Illumina short reads | Trimmomatic | Raw Illumina reads (FASTQ) | Same Illumina sequencing datasets used for genome polishing and RNA-seq in the paper | The paper used Illumina reads in downstream assembly correction and RNA-seq analysis, so trimming is a reasonable standard preprocessing step in the project workflow. | ~30 min per file |
 | DNA assembly | PacBio-based bacterial genome assembly | Canu | PacBio long reads (FASTQ/FASTA) | PacBio RS II SMRT sequencing data generated from E. faecium E745 (paper dataset) | Canu is the closest long-read assembler in the provided software list for reproducing the PacBio-led assembly logic of the paper. | ~6 h |
 | Assembly evaluation | Statistical assembly evaluation | QUAST | Assembled genome contigs (FASTA) | Assembly generated in this project (based on PacBio reads) | QUAST provides a standardized evaluation of contiguity and assembly quality suitable for a course project. | <10 min |
-| Structural and functional annotation | Structural and functional annotation of the assembled bacterial genome | Prokka | Assembled genome (FASTA) | Final assembled genome corresponding to E. faecium E745 (reference deposited in NCBI GenBank CP014529–CP014535) | This directly matches the paper and is the most appropriate bacterial annotation tool in the provided list. | <5 min |
+| Structural and functional annotation | Structural and functional annotation of the assembled bacterial genome | Prokka | Assembled genome (FASTA) | Canu assembly generated in this project| This directly matches the paper and is the most appropriate bacterial annotation tool in the provided list. | <5 min |
 | Genome comparison | Genome comparison with a closely related genome | BLAST | Annotated genome (FASTA) + reference genome sequences | Reference genomes and plasmids from NCBI GenBank (e.g. pMG1 plasmid; E. faecium ATCC 700221) | BLAST is explicitly listed in the project software sheet and is a direct executable option for sequence-level genome comparison. | <1 min |
-| RNA-seq read alignment | Alignment of bacterial RNA-seq reads against the assembled genome | BWA | Clean RNA-seq reads (FASTQ) + assembled genome (FASTA) | RNA-seq dataset from ENA PRJEB19025; reference genome from this study | Among the provided aligners, BWA is the most suitable listed option for bacterial RNA reads aligned to a bacterial reference genome. | ~15–20 min per paired-end dataset |
-| Differential expression analysis | Read counting followed by differential expression testing | HTSeq + DESeq2 | Aligned RNA-seq reads (BAM) + genome annotation (GFF) | BAM files generated from RNA-seq alignment + annotation from Prokka | Since Rockhopper is not in the provided software sheet, HTSeq + DESeq2 is the clearest standard replacement using the available tools. | ~4h |
+| RNA-seq read alignment | Alignment of bacterial RNA-seq reads against the assembled genome | BWA | Clean RNA-seq reads (FASTQ) + Canu assembly generated in this project (FASTA) | RNA-seq dataset from ENA PRJEB19025; reference genome from this study | Among the provided aligners, BWA is the most suitable listed option for bacterial RNA reads aligned to a bacterial reference genome. | ~15–20 min per paired-end dataset |
+| Differential expression analysis | Read counting followed by differential expression testing | HTSeq + DESeq2 | Aligned RNA-seq reads (BAM) + genome annotation (GFF) | BAM files generated from RNA-seq alignment to the Canu assembly + Canu Prokka annotation | Since Rockhopper is not in the provided software sheet, HTSeq + DESeq2 is the clearest standard replacement using the available tools. | ~4h |
  
 ### 1.3. Extra analyses
 
@@ -40,7 +40,7 @@ The following plan is designed based on the specified questions. And question 1-
 | Assembly evaluation (extra methods) | BUSCO | Assembled genome FASTA file | BUSCO completeness report with proportions of complete, fragmented, and missing benchmark genes | ~1 h |
 | Annotation refinement | eggNOGmapper | Predicted protein sequences from the assembled and annotated genome | Refined functional annotation table with orthologous groups and functional categories | ~ 13 h |
 | Plasmid identification | BLAST | Assembled contigs or suspected plasmid sequences in FASTA format | BLAST hits indicating similarity to known plasmid sequences or plasmid-associated genes | ~1 min |
-| SNP calling | BCFtools | Mapped reads in BAM format; reference genome FASTA | VCF file containing called SNPs and small variant statistics | ~1 h |
+| SNP calling | BCFtools | Not performed in this project | Not included in final analysis | Not performed |
 | Evaluate antibiotic resistance potential | BLAST | Assembled genome sequence or predicted gene sequences in FASTA format; reference resistance gene database | BLAST hit table of candidate antibiotic resistance genes and their sequence similarity | ~1 min |
 | Identify essential genes for growth in human serum based on the Tn-Seq data analysis | DESeq2 | Gene-level count matrix derived from Tn-seq insertion data; sample information table | Differential abundance results highlighting genes significantly depleted after growth in human serum | few min |
 

@@ -46,24 +46,24 @@ An initial attempt to map the downloaded Tn-seq reads directly, or to process th
 
 The original/general mapping command could therefore not be directly applied to our downloaded reads without Tn-seq-specific preprocessing. We did not assume that the original study was wrong. Instead, because the exact plasmid/transposon sequence used in the original experiment was not directly available to us, and because sequence information from related plasmids such as pGPA1 or the original delivery plasmid did not directly match the observed read structure, the trimming strategy was inferred from the reads themselves.
 
-The raw read structure was checked by extracting sequences from FASTQ files, inspecting the first bases, summarizing common 5' prefixes, and searching for the Magellan6-related sequence or its reverse complement. Representative commands were:
+The raw read structure was checked by extracting sequences from FASTQ files, inspecting the first bases, summarizing common 5' prefixes, and searching for the putative transposon sequence or its reverse complement. Representative commands were:
 
 ```bash
 zcat sample.fastq.gz | awk 'NR % 4 == 2' | head -20
 zcat sample.fastq.gz | awk 'NR % 4 == 2 {print substr($0,1,12)}' | sort | uniq -c | sort -nr | head
-zcat sample.fastq.gz | awk 'NR % 4 == 2' | grep -c 'MAGELLAN6_OR_RC_SEQUENCE'
+zcat sample.fastq.gz | awk 'NR % 4 == 2' | grep -c 'PUTATIVE_TRANSPOSON_SEQUENCE'
 ```
 
-Based on this inspection, the final trimming strategy removed the first 6 bp from the 5' end and trimmed the Magellan6 reverse-complement sequence from the 3' end.
+Based on this inspection, the final trimming strategy removed the first 6 bp from the 5' end and trimmed the putative transposon sequence from the 3' end.
 
 The key trimming parameters were:
 
 ```bash
-MAGELLAN6_RC="ACAGGTTGGATGATAAGTCCCCGGTCT"
+TRANSPOSON_SEQ="ACAGGTTGGATGATAAGTCCCCGGTCT"
 
 cutadapt \
     -u 6 \
-    -a "$MAGELLAN6_RC" \
+    -a "$TRANSPOSON_SEQ" \
     --discard-untrimmed \
     -m 15
 ```
@@ -73,11 +73,11 @@ The meaning of the main parameters was:
 | Parameter | Meaning |
 |---|---|
 | `-u 6` | Remove the first 6 bp from the 5' end |
-| `-a "$MAGELLAN6_RC"` | Trim the specified 3' adapter/transposon-related sequence |
+| `-a "$TRANSPOSON_SEQ"` | Trim the specified 3' adapter/transposon-related sequence |
 | `--discard-untrimmed` | Keep only reads containing the expected trimming sequence |
 | `-m 15` | Discard reads shorter than 15 bp after trimming |
 
-After trimming, Bowtie2 mapping rates improved to approximately 73-84% across samples, supporting the trimming strategy.
+After trimming, Bowtie2 mapping rates improved to approximately 73-84% across samples, supporting the trimming strategy while leaving the exact transposon identity as a limitation.
 
 ---
 
@@ -508,4 +508,4 @@ The main methodological points are:
 6. Prokka annotation was merged with DESeq2 results to support biological interpretation.
 7. Tn-seq results can be integrated with RNA-seq results to identify candidate serum-response fitness genes.
 
-The final Tn-seq analysis identified candidate genes whose disruption reduced mutant abundance in serum or heat-treated serum. When combined with RNA-seq, the strongest candidates were genes with both serum-induced expression and reduced mutant abundance in serum.
+The final Tn-seq analysis identified candidate genes whose disruption reduced mutant abundance in serum or heat-treated serum. The RNA-seq/Tn-seq combined interpretation is presented in the integration section above.

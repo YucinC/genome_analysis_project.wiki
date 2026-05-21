@@ -21,7 +21,7 @@ FastQC was applied to the short-read datasets, including:
 - Illumina genomic reads
 - RNA-seq raw reads from BHI & serum
 - RNA-seq trimmed reads BHI & serum
-- Tn-seq reads from BHI & serum & high nutrition serum
+- Tn-seq reads from BHI, serum, and heat-inactivated serum (HSerum)
 
 **To be mentioned:**
 1. FastQC was **not considered appropriate for Nanopore reads** in this project, because the Nanopore data were provided as `.fasta.gz` files and therefore did not contain per-base quality scores.  

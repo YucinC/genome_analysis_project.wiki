@@ -12,6 +12,9 @@ The RNA-seq workflow consisted of three main steps:
 
 The main comparison was:
 
+Note: the RNA-seq result files use BH in the comparison name, while the biological medium corresponds to BHI/rich medium in the project description.
+
+
 | Comparison | Interpretation |
 |---|---|
 | Serum vs BH | Positive log2 fold change means higher expression in serum |
@@ -508,7 +511,7 @@ Top serum-upregulated genes included `yfiY`, `argS`, `gdhIV`, `glcU_1`, and `E74
 | `glcR` | -5.41 | Higher in BH |
 | `lacC_1` | -6.02 | Higher in BH |
 
-Overall, the RNA-seq results support that serum exposure caused a strong transcriptional response compared with BH. These expression changes can be combined with the Tn-seq results to prioritize genes that are both serum-responsive and important for mutant fitness.
+Overall, the RNA-seq results support that serum exposure caused a strong transcriptional response compared with BH/BHI.
 
 ---
 
@@ -527,4 +530,4 @@ The main strengths of this workflow are:
 
 The final RNA-seq analysis therefore provided both statistical and functional information about how gene expression differed between serum and BH conditions.
 
-The final DESeq2 result suggested that serum exposure caused a strong transcriptional shift compared with BH. These results were integrated with the Tn-seq analysis to identify genes that were both transcriptionally induced in serum and important for mutant fitness.
+The final DESeq2 result suggested that serum exposure caused a strong transcriptional shift compared with BH/BHI. Integration with Tn-seq is discussed in the Tn-seq integration section.

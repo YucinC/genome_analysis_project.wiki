@@ -45,7 +45,7 @@ A more formal comparison of assembly quality was performed using **QUAST** and *
 
 ### Purpose
 
-Canu was used for long-read assembly based on Nanopore reads.
+Canu was used for long-read assembly. The final Canu assembly was selected for downstream analysis because it was more contiguous than the SPAdes assembly.
 
 Input used in this analysis:
 

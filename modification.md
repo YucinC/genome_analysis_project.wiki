@@ -315,7 +315,7 @@
 1. How to process Tn-seq reads before mapping.
 2. Whether the Tn-seq reads required transposon-specific trimming.
 3. Why untrimmed Tn-seq reads showed extremely low mapping rate.
-4. Whether the sequence `MAGELLAN6_RC="ACAGGTTGGATGATAAGTCCCCGGTCT"` was the correct transposon-related sequence.
+4. Whether the sequence `putative transposon sequence` was the correct transposon-related sequence.
 5. Whether the current trimmed reads were reliable enough for downstream analysis.这个地方有进行map之后比率之类的统计，还有对于序列结构分析和去除的脚本都需要放到wiki里面
 6. Whether the transposon sequence could be identified from plasmid sequence.
 7. Whether pZXL5 / pGPA1 / related plasmid sequences were accessible.
@@ -350,7 +350,7 @@
 
 2. Strategy 2: redo trimming using a transposon-specific sequence.
    1. We considered using the sequence:
-      1. `MAGELLAN6_RC="ACAGGTTGGATGATAAGTCCCCGGTCT"`
+      1. `putative transposon sequence`
    2. The uncertainty was whether this sequence truly matched the mariner transposon sequence used in this experiment.
    3. Without confirmation, this strategy could introduce incorrect trimming.
 
@@ -425,7 +425,7 @@
 #### 3.7 Transposon sequence uncertainty
 
 1. The exact transposon-specific trimming sequence was not fully confirmed.
-2. The previously used sequence `MAGELLAN6_RC="ACAGGTTGGATGATAAGTCCCCGGTCT"` may be related to the transposon / library structure.
+2. The previously used sequence `putative transposon sequence` may be related to the transposon / library structure.
 3. However, it was not fully proven to be the correct mariner transposon end sequence for this dataset.
 4. Because of this uncertainty, re-trimming based only on this sequence could be risky.
 5. The strong improvement in mapping rate after trimming supports the practical use of trimmed reads.
