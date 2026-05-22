@@ -33,29 +33,8 @@ Although an earlier mapping script template also contained optional Tn-seq datas
 
 ### 6.2 RNA-seq read mapping using BWA
 
-Trimmed paired-end RNA-seq reads were mapped to the Canu assembly using `BWA mem`. The Canu assembly fasta file was used as the mapping reference:
+Trimmed paired-end RNA-seq reads were mapped to the Canu assembly using `BWA mem`. The Canu assembly fasta file was used as the mapping reference, the input RNA-seq reads were taken from the trimmed transcriptomics data directory, the mapped BAM files were written to the Canu RNA mapping directory.
 
-```bash
-REF="/home/yuch3531/genome_analysis_project/4_genome_assembly/canu_4935797/E745_canu.contigs.fasta"
-```
-
-The input RNA-seq reads were taken from the trimmed transcriptomics data directory:
-
-```bash
-BASE_INPUT_DIR="/home/yuch3531/genome_analysis_project/1_data/transcriptomics_data"
-```
-
-The mapped BAM files were written to the Canu RNA mapping directory:
-
-```bash
-BASE_OUTPUT_DIR="/home/yuch3531/genome_analysis_project/6_differential_gene_analysis/rna_mapping/canu"
-```
-
-The mapping step used two threads:
-
-```bash
-THREADS=2
-```
 
 Before mapping, the script checked whether the Canu reference fasta file existed and whether a BWA index had already been generated. If the BWA index was missing, it was created automatically:
 
@@ -515,7 +494,34 @@ Overall, the RNA-seq results support that serum exposure caused a strong transcr
 
 ---
 
-### 6.12 Summary of RNA-seq analysis
+### 6.12 Comparison with the original study
+
+The original study also reported RNA-seq changes under serum-related conditions. To keep this comparison conservative, genes were treated as matched only when the gene name was the same or clearly equivalent. Locus tags are shown as supporting identifiers because our analysis used the Canu assembly and Prokka annotation, so locus names are not expected to match the paper one-to-one.
+
+`log2FC` is used as the single quantitative column because it shows both direction and effect size. Adjusted p-value was used for ranking before applying the gene-name match filter.
+
+#### RNA-seq comparison with the original study
+
+| rank | my gene | my locus | my result | log2FC | paper gene | paper locus | paper result | possible biological role |
+|---:|---|---|---|---:|---|---|---|---|
+| 1 | `purN` | `E745S_00588` | higher expression in Serum | 8.09 | `purN` | `EfmE745_01936` | higher expression in HSerum | purine biosynthesis |
+| 2 | `gspA_1` | `E745S_00314` | higher expression in Serum | 7.36 | `gspA_1` | `EfmE745_01664` | higher expression in HSerum | stress response |
+| 3 | `dppE` | `E745S_02295` | higher expression in Serum | 7.32 | `dppE` | `EfmE745_00882` | higher expression in HSerum | peptide transport |
+| 4 | `gspA_2` | `E745S_00315` | higher expression in Serum | 7.03 | `gspA_2` | `EfmE745_01665` | higher expression in HSerum | stress response |
+| 5 | `oppB` | `E745S_02297` | higher expression in Serum | 6.99 | `oppB` | `EfmE745_00884` | higher expression in HSerum | peptide transport |
+| 6 | `dppC` | `E745S_02298` | higher expression in Serum | 6.38 | `dppC` | `EfmE745_00885` | higher expression in HSerum | peptide transport |
+| 7 | `oppD_2` | `E745S_02299` | higher expression in Serum | 6.03 | `oppD_2` | `EfmE745_00886` | higher expression in HSerum | peptide transport |
+| 8 | `lacC_1` | `E745S_00196` | lower expression in Serum | -6.02 | `lacC_1` | `EfmE745_01547` | lower expression in HSerum | carbohydrate metabolism |
+| 9 | `yclQ` | `E745S_01544` | higher expression in Serum | 5.96 | `yclQ` | `EfmE745_00121` | higher expression in HSerum | transport |
+| 10 | `bioY2` | `E745S_01562` | higher expression in Serum | 5.92 | `bioY2` | `EfmE745_00139` | higher expression in HSerum | vitamin/solute transport |
+
+Several strong RNA-seq hits were not included because they could not be matched conservatively by gene name. For example, `E745S_00533` showed a strong change but had no reliable gene name in my table. `E745S_00317` was annotated as a CorA-like transporter, but because the gene name was missing or not clearly `corA`, it was not treated as a paper-level match. These genes may still be important in my analysis, but they should be discussed as annotation-specific or unmapped results.
+
+The matched RNA-seq genes point mainly to purine biosynthesis, stress response, peptide transport, and carbohydrate metabolism. `purN` suggests nucleotide biosynthesis changes under serum-related conditions. The `dpp` and `opp` genes indicate altered peptide or nutrient uptake. `gspA_1` and `gspA_2` suggest stress-associated transcriptional changes, while `lacC_1` represents a carbohydrate metabolism gene with lower expression in my Serum comparison and also lower expression in the paper HSerum comparison.
+
+---
+
+### 6.13 Summary of RNA-seq analysis
 
 Overall, the RNA-seq workflow mapped trimmed paired-end reads to the Canu assembly, counted reads assigned to Prokka-annotated CDS features, and used DESeq2 to compare gene expression between serum and BH conditions.
 

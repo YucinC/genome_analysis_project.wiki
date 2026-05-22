@@ -490,7 +490,53 @@ Some Tn-seq-depleted genes, including `dgaR_2`, `manZ_4`, and `ybhL`, were not a
 
 The original study also used RNA-seq and Tn-seq to study *Enterococcus faecium* response and fitness in serum-like conditions. Our workflow is reproduction-oriented but not an exact one-to-one replication, because reads were mapped to our Canu assembly and analyzed with a custom Bowtie2/HTSeq/DESeq2 workflow.
 
-Therefore, direct numerical equality with the original paper is not expected. However, the biological logic is comparable: RNA-seq provides the transcriptional response to serum, while Tn-seq provides a functional fitness signal based on mutant abundance.
+Therefore, direct numerical equality with the original paper is not expected. However, the biological logic is comparable: RNA-seq provides the transcriptional response to serum, while Tn-seq provides a functional fitness signal based on mutant abundance. The comparison below is conservative: genes were treated as matched only when the gene name was the same or clearly equivalent. Broad functional similarity alone was not counted as a match.
+
+`log2FC` is used as the single quantitative column because it shows both direction and effect size. Adjusted p-value was used for ranking before applying the gene-name match filter.
+
+#### Tn-seq comparison with the original study
+
+For Tn-seq, negative log2FC in `HSerum_vs_BHI` or `Serum_vs_BHI` means lower mutant abundance in the serum condition. This may suggest reduced mutant fitness when the corresponding gene is disrupted.
+
+Strict gene-name matching found three matched genes for heat-treated serum:
+
+| rank | my gene | my locus | my result | fitness log2FC | paper gene | paper locus | paper result | possible biological role |
+|---:|---|---|---|---:|---|---|---|---|
+| 1 | `purA` | `purA` | reduced mutant fitness in HSerum | -15.13 | `purA` | `EfmE745_00013` | contributes to growth in human serum | purine biosynthesis |
+| 2 | `pyrF` | `pyrF` | reduced mutant fitness in HSerum | -26.51 | `pyrF` | `EfmE745_01785` | contributes to growth in human serum | pyrimidine biosynthesis |
+| 3 | `rpoN1` | `rpoN1` | reduced mutant fitness in HSerum | -3.44 | `rpoN1` | `EfmE745_01082` | contributes to growth in human serum | transcriptional regulation |
+
+Strict gene-name matching found five matched genes for untreated serum:
+
+| rank | my gene | my locus | my result | fitness log2FC | paper gene | paper locus | paper result | possible biological role |
+|---:|---|---|---|---:|---|---|---|---|
+| 1 | `purA` | `purA` | reduced mutant fitness in Serum | -9.90 | `purA` | `EfmE745_00013` | contributes to growth in human serum | purine biosynthesis |
+| 2 | `purQ` | `purQ` | reduced mutant fitness in Serum | -12.54 | `purQ` | `EfmE745_01940` | contributes to growth in human serum | purine biosynthesis |
+| 3 | `rpoN1` | `rpoN1` | reduced mutant fitness in Serum | -2.94 | `rpoN1` | `EfmE745_01082` | contributes to growth in human serum | transcriptional regulation |
+| 4 | `ptsI` | `ptsI` | reduced mutant fitness in Serum | -7.04 | `ptsI` | `EfmE745_02204` | contributes to growth in human serum | carbohydrate uptake / PTS |
+| 5 | `purH` | `purH` | reduced mutant fitness in Serum | -4.93 | `purH` | `EfmE745_01935` | contributes to growth in human serum | purine biosynthesis |
+
+Important Tn-seq hits such as `dgaR_2`, `manZ_4`, `dacA`, `ybhL`, `arcA`, `sorA_1`, `iolU_1`, and unnamed hypothetical-protein loci were not included in the matched-gene tables because they were not matched by the same gene name in the paper table. `manZ_4` and `sorA_1` may point to carbohydrate transport or PTS-related biology, but they were not counted as matches because broad functional similarity alone is not enough.
+
+The matched Tn-seq genes suggest that nucleotide biosynthesis and regulation may contribute to mutant fitness in serum-like conditions. Lower insertion abundance for `purA`, `purQ`, `purH`, and `pyrF` is consistent with disruption of purine or pyrimidine biosynthesis reducing fitness. `ptsI` points to carbohydrate uptake through the PTS system, while `rpoN1` suggests a regulatory contribution to serum fitness.
+
+#### Human serum survival-associated genes
+
+The following genes were identified in my Serum vs BHI Tn-seq result as lower-abundance mutants and could also be matched by gene name to the original study's human-serum growth table.
+
+| rank | my gene | my locus | my result | fitness log2FC | paper gene | paper locus | paper evidence | possible biological role |
+|---:|---|---|---|---:|---|---|---|---|
+| 1 | `purA` | `purA` | lower mutant abundance in Serum | -9.90 | `purA` | `EfmE745_00013` | contributes to growth in human serum | purine biosynthesis |
+| 2 | `purQ` | `purQ` | lower mutant abundance in Serum | -12.54 | `purQ` | `EfmE745_01940` | contributes to growth in human serum | purine biosynthesis |
+| 3 | `rpoN1` | `rpoN1` | lower mutant abundance in Serum | -2.94 | `rpoN1` | `EfmE745_01082` | contributes to growth in human serum | transcriptional regulation |
+| 4 | `ptsI` | `ptsI` | lower mutant abundance in Serum | -7.04 | `ptsI` | `EfmE745_02204` | contributes to growth in human serum | carbohydrate uptake / PTS |
+| 5 | `purH` | `purH` | lower mutant abundance in Serum | -4.93 | `purH` | `EfmE745_01935` | contributes to growth in human serum | purine biosynthesis |
+
+Unmatched survival-associated loci from my result include `dgaR_2`, `manZ_4`, `ybhL`, `sorA_1`, `metP_1`, `pyrDA`, and several hypothetical-protein loci. These may represent real fitness signals in my analysis, but under the strict gene-name rule they should be treated as not directly comparable to the paper until a reliable locus or orthology mapping is available.
+
+#### Possible reasons for differences
+
+Differences between this project and the original study may come from several sources. This analysis used a Canu assembly and project-specific Prokka annotation, so locus tags may differ from the original paper. Gene-name based matching is more conservative than locus-tag or broad-function matching, and some strong loci in my results lack gene names or are annotated as hypothetical proteins. RNA-seq measures transcript abundance, while Tn-seq measures mutant fitness or insertion abundance, so the two data types are not expected to match gene-by-gene. Different pipelines, filtering thresholds, statistical models, and the distinction between untreated serum and heat-treated serum may also affect which genes are recovered.
 
 ---
 
