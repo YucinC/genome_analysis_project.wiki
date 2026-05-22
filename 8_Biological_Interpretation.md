@@ -28,7 +28,7 @@ Some strong loci could not be compared directly with the original paper because 
 
 ### 2. How may these serum-responsive genes and mechanisms contribute to pathogenicity in humans?
 
-### Evidence from our results
+#### Evidence from our results
 
 The results may help explain how *Enterococcus faecium* adapts to host-associated or bloodstream-like environments. The strongest direct evidence comes from Tn-seq genes whose disruption reduced mutant abundance in serum, while RNA-seq provides evidence for transcriptional response.
 
