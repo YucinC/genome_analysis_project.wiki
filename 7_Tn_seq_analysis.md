@@ -1,5 +1,3 @@
-## 7. Tn-seq fitness analysis
-
 ### 7.1 Overview
 
 Tn-seq analysis was performed to compare mutant insertion abundance across different growth conditions. Unlike RNA-seq, which measures gene expression, Tn-seq measures the relative abundance of transposon insertion mutants. Therefore, the DESeq2 analysis in this section should be interpreted as a mutant abundance or fitness-related analysis, not as a transcriptional expression analysis.

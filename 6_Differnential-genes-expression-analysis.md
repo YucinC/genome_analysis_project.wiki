@@ -1,5 +1,3 @@
-## 6. RNA-seq differential expression analysis
-
 ### 6.1 Overview
 
 RNA-seq analysis was performed to identify genes that were differentially expressed between the BH and serum conditions. In this project, the RNA-seq reads were mapped to the Canu assembly, and the resulting alignments were used for gene-level read counting and differential expression analysis.
