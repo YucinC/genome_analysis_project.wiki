@@ -138,6 +138,5 @@ The most consistent serum-fitness candidates are nucleotide biosynthesis genes a
 
 The integrated results suggest that *E. faecium* responds to serum through coordinated changes in metabolism, nutrient acquisition, stress response, and regulation. RNA-seq showed broad transcriptional changes, including induction of nucleotide biosynthesis and transport genes. Tn-seq identified genes whose disruption reduced mutant abundance in serum or heat-treated serum, especially nucleotide biosynthesis genes and selected regulatory or transport functions. Some genes, such as `purA`, `purQ`, `purH`, and `rpoN1`, are supported by both local analysis and comparison with the original study. Other strong loci are not directly comparable because of missing gene names, hypothetical annotation, or differences in locus naming. Therefore, the strongest conclusion is mechanism-level consistency rather than exact one-to-one replication.
 
-### 7. Unresolved points and future validation
 
 
