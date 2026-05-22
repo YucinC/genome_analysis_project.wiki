@@ -18,7 +18,7 @@ The most important Canu Prokka output files were:
 | `E745_canu.tsv` | Tabular summary of annotated features | Used for quick inspection of gene products |
 | `E745_canu.gbk` | GenBank-format annotation file | Genome visualization / record keeping |
 
-The number of annotated feature types was counted from the Canu Prokka table output:
+The number of annotated feature types was counted from the Canu Prokka table output (`E745_canu.tsv`). The supporting summary table was saved as `8_Interpretation_supporting_tables/prokka_feature_counts.tsv`.
 
 ```bash
 awk -F'\t' 'NR>1 {count[$2]++} END {for (i in count) print i, count[i]}' E745_canu.tsv | sort
@@ -28,12 +28,16 @@ The Prokka annotation summary is shown below.
 
 | Feature type | Count |
 |---|---:|
-| CDS | 3093 |
 | gene | 3164 |
-| tmRNA | 1 |
+| CDS | 3093 |
 | tRNA | 70 |
+| tmRNA | 1 |
 
-Prokka predicted **3093 protein-coding sequences (CDS)** in the selected Canu assembly. In addition, 70 tRNA genes and 1 tmRNA gene were detected. These results indicate that the selected Canu assembly could be annotated as a bacterial genome and used as the reference framework for downstream RNA-seq and Tn-seq analyses.
+Prokka predicted **3093 protein-coding sequences (CDS)** in the selected Canu assembly. In addition, 70 tRNA genes and 1 tmRNA gene were detected. The number of `gene` features is higher than the number of CDS features because non-coding features such as tRNAs and tmRNA can also be represented at the gene-feature level.
+
+Exact feature counts from the published/reference annotation were not directly available in the project files, so the comparison with the authors' annotation should be interpreted cautiously. Differences from the published annotation may result from assembly fragmentation, plasmid representation, annotation software or version differences, and differences in the databases used for functional annotation.
+
+These results indicate that the selected Canu assembly could be annotated as a bacterial genome and used as the reference framework for downstream RNA-seq and Tn-seq analyses.
 
 Prokka annotation alone only indicates the presence and predicted function of genes in the genome. It does not show whether genes are expressed, differentially expressed, or important for mutant fitness under serum conditions.
 
@@ -83,6 +87,20 @@ The annotation rate was calculated as:
 
 This indicates that most Canu Prokka-predicted proteins received at least one eggNOG-mapper annotation. Some proteins remained without detailed functional annotation, which is expected for bacterial genomes and should be treated cautiously during biological interpretation.
 
+### Hypothetical proteins and annotation limitations
+
+The number of CDS annotated as hypothetical proteins was counted from `E745_canu.tsv`. The supporting summary table was saved as `8_Interpretation_supporting_tables/hypothetical_protein_summary.tsv`.
+
+| Metric | Value |
+|---|---:|
+| Total CDS | 3093 |
+| Hypothetical proteins | 1361 |
+| Percentage of CDS annotated as hypothetical protein | 44.00% |
+
+In total, **1361 of 3093 CDS** were annotated as hypothetical proteins, corresponding to **44.00%** of the protein-coding genes. This is common in bacterial genome annotation because many predicted CDS lack experimentally characterized homologs or sufficiently specific database evidence. These genes should not be ignored, but their biological interpretation is less certain than genes with clear functional annotation.
+
+This limitation can be improved by using eggNOG-mapper, BLASTp searches against curated databases, conserved domain searches, InterProScan, KEGG/COG annotation, and manual curation of genes of interest. For downstream RNA-seq and Tn-seq interpretation, hypothetical proteins with strong differential expression or mutant-fitness signals should be treated as candidate genes that require further annotation and experimental validation.
+
 ### COG category distribution
 
 The COG category distribution was summarized from the `COG_category` column of `E745_canu_eggnog_hmmer.emapper.annotations` and saved as `E745_canu_COG_category_distribution.tsv`.
@@ -120,4 +138,3 @@ Prokka provided gene coordinates and basic product annotations for the selected 
 Together, the Canu Prokka and eggNOG-mapper results indicate that the Canu assembly contains a broad and biologically plausible bacterial functional gene catalogue. These annotations support later interpretation of RNA-seq and Tn-seq results by connecting gene IDs to predicted functions and broader functional categories.
 
 However, annotation alone does not show whether a gene is expressed, differentially expressed, or essential under serum conditions. Condition-specific conclusions should come from the RNA-seq and Tn-seq result tables, with annotation used as supporting functional context.
-

@@ -1,4 +1,3 @@
-
 ### 1.  How can a reliable reference genome of *E. faecium* be assembled, evaluated, and annotated?
 
 **Hybrid genome sequencing and assembly**
