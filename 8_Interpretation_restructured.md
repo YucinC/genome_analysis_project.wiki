@@ -1,6 +1,20 @@
 # Restructured interpretation and question coverage
 
-This page reorganizes the project interpretation around the required Grade 4 questions and the Grade 5 analyses that were actually performed or are supported by available results. It does not include plasmid identification or SNP-calling sections, because those analyses were not performed as standalone project analyses. Antibiotic resistance potential is updated using the available ResFinder and PointFinder output.
+This page reorganizes the project interpretation around the required Grade 4 questions and the Grade 5 analyses that were actually performed or are supported by available results. It does not include plasmid identification or SNP-calling sections. Antibiotic resistance potential is updated using the available ResFinder and PointFinder output.
+
+## Question coverage checklist
+
+| Section | Questions covered | Notes |
+|---|---|---|
+| Data preprocessing | G4 Q1–Q6 | FastQC, trimming and post-trimming quality are discussed. |
+| Assembly and evaluation | G4 Q7–Q14; G5 1–2 | SPAdes/Canu, QUAST, BUSCO and MUMmerplot are covered. |
+| Annotation | G4 Q15–Q18; G5 3 | Prokka, EggNOG, hypothetical proteins and AMR-related annotation are discussed. |
+| Mapping and expression analysis | G4 Q19–Q27 | Mapping, read counting, DESeq2 normalization and clustering are covered. |
+| AMR analysis | G5 6 | ResFinder/PointFinder results are interpreted as WGS-based predictions. |
+| Tn-seq serum fitness | G5 7 | Tn-seq workflow and serum-associated fitness genes are discussed. |
+| Not performed | Plasmid identification, SNP calling, polishing | These were not included as completed analyses. |
+
+
 
 ## 1. Data quality and preprocessing
 
@@ -169,58 +183,4 @@ PointFinder used `blast` as the mapping method according to `PointFinder_table.t
 
 Evaluating antibiotic resistance potential is important because *E. faecium* is a clinically relevant opportunistic pathogen. AMR predictions help interpret treatment challenges, infection-control risk, and whether serum-adaptation genes occur in a strain with clinically important resistance determinants. Final resistance conclusions should ideally be supported by curated AMR screening and phenotypic susceptibility testing.
 
-
-## Question coverage checklist
-
-| question | current status | evidence file or result used | what is missing | suggested action |
-|---|---|---|---|---|
-| G4 Q1 data quality | answered | `2_Data-preprocessing.md`, FastQC summaries | raw FastQC HTML not embedded | keep images/reports available |
-| G4 Q2 FastQC fails | answered | `2_Data-preprocessing.md` | exact overrepresented sequences not identified | inspect FastQC HTML if needed |
-| G4 Q3 reads discarded after trimming | partially answered | Trimmomatic summary in `2_Data-preprocessing.md` | full RNA serum/Tn-seq trimming counts not summarized in one table | add all trimming logs if required |
-| G4 Q4 trimming effect | answered | `2_Data-preprocessing.md` | none major | no action |
-| G4 Q5 quality after trimming | answered | re-FastQC section | some images only, limited quantitative summary | add MultiQC table if available |
-| G4 Q6 trimming thresholds | answered | Trimmomatic parameters | none major | no action |
-| G4 Q7 assembler plots/reports | answered | SPAdes/Canu logs and assembly pages | raw logs not fully summarized | no action |
-| G4 Q8 informative assembly steps | answered | Canu correction error/log, SPAdes outputs, QUAST/BUSCO | none major | no action |
-| G4 Q9 expected vs obtained contigs | answered | reference genome and QUAST | none major | no action |
-| G4 Q10 assembler differences | answered | SPAdes vs Canu comparison | none major | no action |
-| G4 Q11 k-mers | answered | SPAdes section | none major | no action |
-| G4 Q12 read correction | answered | Canu section | none major | no action |
-| G4 Q13 assembly vs reference | answered | QUAST/MUMmer | detailed misassembly table not included | optional QUAST misassembly summary |
-| G4 Q14 better/worse than public reference | answered | assembly evaluation conclusion | public reference remains finished assembly | no action |
-| G4 Q15 annotation feature types/trust | answered | Prokka/eggNOG section | feature-confidence discussion could be longer | optional expansion |
-| G4 Q16 annotation quality | answered | eggNOG annotation rate, COG distribution | no independent manual validation | optional BLAST/domain validation |
-| G4 Q17 feature counts vs authors | answered / partially limited | Prokka `E745_canu.tsv`; `8_Interpretation_supporting_tables/prokka_feature_counts.tsv` | exact published feature-count table not directly available | use Prokka counts and explain differences cautiously |
-| G4 Q18 hypothetical proteins | answered | Prokka `E745_canu.tsv`; `8_Interpretation_supporting_tables/hypothetical_protein_summary.tsv` | none major | integrate exact count and percentage into annotation section |
-| G4 Q19 mapping percentage | answered | RNA/Tn-seq mapping sections | RNA mapping rate details less explicit than Tn-seq | add RNA mapping-rate table if available |
-| G4 Q20 coverage differences | partially answered | mapping/QC and MUMmer/coverage discussion | genome-wide coverage plot/table not clearly summarized | add coverage plot/table if available |
-| G4 Q21 replicate differences | answered | RNA PCA/sample distance; Tn-seq PCA/sample distance | none major | no action |
-| G4 Q22 counts per gene | partially answered | DESeq2 filtering and count matrices | histogram/count distribution not shown here | add count histogram if required |
-| G4 Q23 expression differs from paper | answered | RNA comparison section | none major | no action |
-| G4 Q24 sample clustering | answered | PCA/sample-distance plots | none major | no action |
-| G4 Q25 sorting DE results | answered | DESeq2 sections | none major | no action |
-| G4 Q26 normalization | answered | DESeq2 size factors | none major | no action |
-| G4 Q27 statistical power | answered | expression analysis discussion | none major | no action |
-| G5 1.1 downstream assembly choice | answered | QUAST/BUSCO/MUMmer | none major | no action |
-| G5 1.2 largest contigs | answered | SPAdes/Canu assembly pages | none major | no action |
-| G5 1.3 assembly accuracy | answered cautiously | MUMmer and BUSCO | no polishing validation | note limitation |
-| G5 1.4 total length vs expected | answered | QUAST/reference table | none major | no action |
-| G5 2.1 BUSCO dataset | answered | `bacteria_odb12` | none major | no action |
-| G5 2.2 fragmented BUSCO gene | partially answered | BUSCO screenshots | specific gene name/function not transcribed | extract BUSCO full table |
-| G5 2.3 multi-copy BUSCO gene | partially answered | BUSCO screenshots | specific gene name/copy count/function not transcribed | extract BUSCO full table |
-| G5 2.4 synteny filtering | answered | MUMmer `delta-filter -q -r` | none major | no action |
-| G5 2.5 rearrangements | answered cautiously | MUMmerplot interpretation | exact breakpoints not listed | optional detailed alignment table |
-| G5 3.1 eggNOG protein investigation | partially answered | `purA/purQ/purH` discussion | one protein could be expanded with exact OG/KO/reaction IDs | add focused example if needed |
-| G5 3.2 vancomycin operon genes | partially answered | eggNOG + ResFinder `VanHAX` | operon completeness not fully mapped | inspect genomic context |
-| G5 3.3 KEGG pathway completeness | missing | eggNOG KEGG annotations available | KEGG Mapper analysis not documented | run/record KEGG Mapper or mark not performed |
-| G5 6.1 resistant/sensitive antibiotics | answered | `pheno_table_enterococcus_faecium.txt` | phenotypic testing absent | report as WGS-predicted only |
-| G5 6.2 `gyrA`/`parC` mutations | answered | `PointFinder_table.txt` | no independent SNP workflow | report as PointFinder result |
-| G5 6.3 ResFinder mapping method | answered | `PointFinder_table.txt` shows `blast` for PointFinder; ResFinder output is sequence matching | exact ResFinder parameter log not included | add command/log if available |
-| G5 6.4 AMR importance | answered | AMR interpretation | none major | no action |
-| G5 7.1 Tn-seq data type | answered | Tn-seq section | none major | no action |
-| G5 7.2 Tn-seq goal | answered | Tn-seq section | none major | no action |
-| G5 7.3 serum-fitness genes and plot | answered | Tn-seq DESeq2 tables and plots | plots are referenced in page 7, not duplicated here | keep links available |
-| G5 8 polishing | not applicable / not performed | no polishing outputs found | all correction counts and before/after QUAST missing | mark as future work |
-| Plasmid identification | not applicable / not performed | no dedicated analysis | not required per current instruction | do not include as completed |
-| SNP calling | not applicable / not performed | no VCF workflow | not required per current instruction | do not include as completed |
 

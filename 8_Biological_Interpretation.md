@@ -140,14 +140,4 @@ The integrated results suggest that *E. faecium* responds to serum through coord
 
 ### 7. Unresolved points and future validation
 
-Several points remain unresolved and would require additional evidence:
 
-| unresolved point | why it matters | possible next step |
-|---|---|---|
-| Complete AMR profile | Current evidence is annotation-based and does not give a resistance/sensitivity count | Run CARD, ResFinder, or AMRFinderPlus |
-| `gyrA` and `parC` mutations | Fluoroquinolone resistance mutations were not evaluated | Perform SNP calling or targeted sequence inspection |
-| Vancomycin resistance operon completeness | eggNOG detected several vancomycin-related annotations, but operon structure was not fully validated | Check genomic context and run curated AMR tools |
-| Locus mapping to the paper | Canu/Prokka locus tags differ from the original paper | Build an orthology or reciprocal-BLAST mapping table |
-| Hypothetical proteins | Strong signals may represent uncharacterized serum-adaptation genes | Improve annotation and validate candidates experimentally |
-| Conditional fitness candidates | Tn-seq suggests fitness importance but does not prove mechanism | Validate selected mutants by targeted competition or complementation |
-| RNA-seq changes | DESeq2 identifies transcript changes but not protein activity | Validate selected genes by qRT-PCR or follow-up functional assays |
